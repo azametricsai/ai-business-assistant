@@ -22,7 +22,27 @@ No language model and no API key: the search runs on the reader's own device.
 ```
 npm run build   # content/*.md -> docs/corpus.json
 npm test
+npm run eval    # score on the evaluation set
 ```
+
+## How well it answers
+
+[`eval/questions.json`](eval/questions.json) holds 47 questions a customer might ask, written in everyday words
+rather than the documents' wording, each with the section that answers it and a fact the quoted answer must
+contain (a price, a time limit, a rule). Four of them are not covered by the documents at all; for those the right
+answer is to say so.
+
+| Check | Score |
+|---|---:|
+| Quote contains the key fact | **36 / 43 (84%)** |
+| Declined when the documents don't cover it | **3 / 4 (75%)** |
+| Right section overall | 41 / 47 (87%) |
+
+The misses, kept in the set on purpose: "What is your hourly labour rate?" lands on the warranty (which says
+"parts and labour" often), "Is the technician late?" lands on the cancellation policy, "What info do you need to
+book?" lands on privacy, "Do you sell new appliances?" is answered from the install FAQ instead of being declined,
+and two answers are in the right section but quote the wrong sentence. A test fails if a change makes these
+scores worse.
 
 ## License
 

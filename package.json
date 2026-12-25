@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build-corpus.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "eval": "node scripts/evaluate.mjs"
   },
   "engines": { "node": ">=20" }
 }

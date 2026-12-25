@@ -36,7 +36,8 @@ test("front matter gives the title and date", () => {
 
 test("terms drop filler words and plural endings", () => {
   assert.deepEqual(terms("How much are the dryer belts?"), ["dryer", "belt"]);
-  assert.equal(stem("cancelling"), "cancell");
+  assert.equal(stem("cancelling"), stem("cancel"));
+  assert.equal(stem("cancelled"), "cancel");
   assert.equal(stem("$89"), "$89");
 });
 

@@ -4,12 +4,12 @@
 const STOP = new Set(`a an and are as at be but by can do does for from has have how i if in into is it its
 me my of on or our so than that the their them then there these they this to too us was we were what when
 where which who why will with you your yours am been being did doing just any much many some get got
-would could should may might also about only very`.split(/\s+/).filter(Boolean));
+would could should may might also about only very long`.split(/\s+/).filter(Boolean));
 
 // A short list of words customers use for the same thing. Kept small on purpose: every entry
 // here is a word that appears in real questions but not in the documents.
 const SAME = [
-  ["price", "cost", "costs", "charge", "fee", "fees", "much", "pay", "rate"],
+  ["price", "cost", "costs", "charge", "fee", "fees", "much", "extra"],
   ["cancel", "cancellation", "cancelling", "canceling", "cancelled"],
   ["refund", "refunds", "money", "back"],
   ["warranty", "guarantee", "guaranteed", "covered"],
@@ -17,21 +17,33 @@ const SAME = [
   ["washer", "washing"],
   ["visit", "appointment", "booking", "book", "technician"],
   ["reschedule", "move", "change"],
-  ["area", "serve", "travel", "city", "come", "town"],
+  ["area", "serve", "travel", "city", "town"],
+  ["soon", "today", "quickly", "fast", "wait", "same-day"],
+  ["late", "miss", "delay", "delayed"],
+  ["labour", "labor", "hourly", "hour"],
   ["membership", "member", "plan", "subscription"],
   ["payment", "pay", "card", "cash", "cheque", "check", "etransfer"],
   ["privacy", "data", "information", "personal"],
   ["install", "installation", "hookup"],
+  ["spoiled", "spoil", "lost", "liable", "liability", "responsible", "damage"],
+  ["arrive", "arrival", "take"],
+  ["pet", "dog", "cat"],
+  ["info", "information", "detail", "details"],
+  ["own", "myself", "yourself"],
+  ["supply", "buy", "provide", "bring"],
 ];
 
 export function stem(w) {
   if (w.length <= 3 || /^\$?\d/.test(w)) return w;
-  if (w.endsWith("ies") && w.length > 4) return w.slice(0, -3) + "y";
-  if (w.endsWith("ing") && w.length > 5) return w.slice(0, -3);
-  if (w.endsWith("ed") && w.length > 4) return w.slice(0, -2);
-  if (w.endsWith("es") && /(ch|sh|x|ss)es$/.test(w)) return w.slice(0, -2);
-  if (w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
-  return w;
+  let s = w;
+  if (s.endsWith("ies") && s.length > 4) s = s.slice(0, -3) + "y";
+  else if (s.endsWith("ing") && s.length > 5) s = s.slice(0, -3);
+  else if (s.endsWith("ed") && s.length > 4) s = s.slice(0, -2);
+  else if (s.endsWith("es") && /(ch|sh|x|ss)es$/.test(s)) s = s.slice(0, -2);
+  else if (s.endsWith("s") && !s.endsWith("ss")) s = s.slice(0, -1);
+  // cancelled / cancelling / cancel, stopped / stop: one ending letter, not two
+  if (/([b-df-hj-np-tv-z])\1$/.test(s)) s = s.slice(0, -1);
+  return s;
 }
 
 export function terms(text) {
@@ -41,6 +53,13 @@ export function terms(text) {
 }
 
 const SAME_STEMS = SAME.map((group) => new Set(group.map(stem)));
+
+// The word itself and the words that count as the same thing.
+export function alike(t) {
+  const out = new Set([t]);
+  for (const g of SAME_STEMS) if (g.has(t)) for (const o of g) out.add(o);
+  return out;
+}
 
 // Query terms plus their look-alikes. Look-alikes count for less than the word typed.
 export function queryTerms(text) {

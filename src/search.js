@@ -1,6 +1,6 @@
 // BM25 over document sections, then the best sentences of the best section as the answer.
 // Everything runs on the reader's device; nothing is sent anywhere.
-import { queryTerms, terms } from "./text.js";
+import { alike, queryTerms, terms } from "./text.js";
 
 const K1 = 1.2;
 const B = 0.75;
@@ -37,7 +37,7 @@ export function rank(index, question, limit = 5) {
       score += w * index.idf(t) * (f * (K1 + 1)) / (f + K1 * (1 - B + B * d.len / index.avg));
       if (w === 1) matched.push(t);
     }
-    return { section: d.section, score, matched };
+    return { section: d.section, score, matched, tf: d.tf };
   });
   return scored.filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, limit);
 }
@@ -52,9 +52,27 @@ function pieceScore(index, q, text) {
 // Below this the best section shares too little with the question to be a fair answer.
 export const MIN_SCORE = 2.5;
 
+// Share of the question (weighted by how rare each word is) that the best section actually contains.
+// A question about something the documents never mention ("can you fix my car") shares one common
+// word at most, so it is declined instead of answered from the nearest section.
+export const MIN_COVER = 0.33;
+
+export function cover(index, question, hit) {
+  const typed = [...queryTerms(question)].filter(([, w]) => w === 1).map(([t]) => t);
+  const all = typed.reduce((a, t) => a + index.idf(t), 0);
+  const has = (t) => [...alike(t)].some((o) => hit.tf.has(o));
+  return all ? typed.filter(has).reduce((a, t) => a + index.idf(t), 0) / all : 0;
+}
+
 export function answer(index, question) {
-  const hits = rank(index, question);
-  if (!hits.length || hits[0].score < MIN_SCORE || !hits[0].matched.length) {
+  // Re-rank the top few so a section that holds more of the question wins over one that
+  // repeats a single word many times.
+  const hits = rank(index, question, 8)
+    .map((h) => ({ ...h, cover: cover(index, question, h) }))
+    .map((h) => ({ ...h, final: h.score * (0.5 + h.cover) }))
+    .sort((a, b) => b.final - a.final);
+  if (!hits.length || hits[0].score < MIN_SCORE || !hits[0].matched.length
+      || hits[0].cover < MIN_COVER) {
     return { found: false, related: hits.slice(0, 3).map((h) => h.section) };
   }
   const top = hits[0];
@@ -65,6 +83,11 @@ export function answer(index, question) {
   let quote = scored.filter((p) => p.score > 0 && p.score >= best * 0.6)
     .sort((a, b) => b.score - a.score).slice(0, 3).sort((a, b) => a.i - b.i);
   if (!quote.length) quote = scored.slice(0, 2);
+  // "It includes:" on its own says nothing; bring the list that follows it.
+  const last = quote[quote.length - 1];
+  if (last && last.text.endsWith(":")) {
+    for (let i = last.i + 1; i < scored.length && scored[i].kind === "item"; i++) quote.push(scored[i]);
+  }
   const strength = top.score >= 8 ? "strong" : top.score >= 4.5 ? "fair" : "weak";
   return {
     found: true,
