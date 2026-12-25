@@ -38,10 +38,17 @@ answer is to say so.
 | Declined when the documents don't cover it | **3 / 4 (75%)** |
 | Right section overall | 41 / 47 (87%) |
 
-The misses, kept in the set on purpose: "What is your hourly labour rate?" lands on the warranty (which says
-"parts and labour" often), "Is the technician late?" lands on the cancellation policy, "What info do you need to
-book?" lands on privacy, "Do you sell new appliances?" is answered from the install FAQ instead of being declined,
-and two answers are in the right section but quote the wrong sentence. A test fails if a change makes these
+The misses, kept in the set on purpose (`npm run eval` lists them):
+
+- **Wrong section (5):** "What is your hourly labour rate?" lands on the warranty, which says "parts and labour"
+  often; "What if the technician is late?" lands on the cancellation policy; "What info do you need to book a
+  repair?" lands on privacy; "What do you charge to come out to Milton?" lands on the service-area FAQ (which
+  names Milton but not the price); "Do I have to pay a deposit for parts?" lands on refunds, which talks about
+  the deposit but not when it is taken.
+- **Right section, wrong sentence quoted (2):** the complaints contact and same-day visits.
+- **Not declined (1):** "Do you sell new appliances?" is answered from the install FAQ.
+
+A test fails if a change makes these
 scores worse.
 
 ## License
