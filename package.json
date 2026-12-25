@@ -1,0 +1,12 @@
+{
+  "name": "ai-business-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build-corpus.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

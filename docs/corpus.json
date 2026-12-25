@@ -1,0 +1,755 @@
+{
+ "company": "Harbourline Appliance Service (sample company)",
+ "sections": [
+  {
+   "id": "faq#which-brands-do-you-repair",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Which brands do you repair?",
+   "body": "We repair most household brands: Whirlpool, Maytag, KitchenAid, GE, Frigidaire, Electrolux, LG, Samsung, Bosch, Miele and Kenmore. We do not repair commercial kitchen equipment, wine coolers, or appliances still under the maker's warranty (call the maker first, as a repair by us may void it).",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "We repair most household brands: Whirlpool, Maytag, KitchenAid, GE, Frigidaire, Electrolux, LG, Samsung, Bosch, Miele and Kenmore."
+    },
+    {
+     "kind": "sentence",
+     "text": "We do not repair commercial kitchen equipment, wine coolers, or appliances still under the maker's warranty (call the maker first, as a repair by us may void it)."
+    }
+   ]
+  },
+  {
+   "id": "faq#do-you-fix-microwaves",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Do you fix microwaves?",
+   "body": "Only built-in (over-the-range) microwaves. Countertop microwaves usually cost less to replace than to repair.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Only built-in (over-the-range) microwaves."
+    },
+    {
+     "kind": "sentence",
+     "text": "Countertop microwaves usually cost less to replace than to repair."
+    }
+   ]
+  },
+  {
+   "id": "faq#how-soon-can-you-come",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "How soon can you come?",
+   "body": "Most weeks we can book a visit within two to three business days. Care Plan members get a visit within two business days when they report the problem before noon. For same-day visits, call in the morning; same-day spots are limited and not guaranteed.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Most weeks we can book a visit within two to three business days."
+    },
+    {
+     "kind": "sentence",
+     "text": "Care Plan members get a visit within two business days when they report the problem before noon."
+    },
+    {
+     "kind": "sentence",
+     "text": "For same-day visits, call in the morning; same-day spots are limited and not guaranteed."
+    }
+   ]
+  },
+  {
+   "id": "faq#how-long-does-a-repair-take",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "How long does a repair take?",
+   "body": "Most repairs are done in one visit of 45 to 90 minutes. If a part has to be ordered, expect a second visit two to five business days later.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Most repairs are done in one visit of 45 to 90 minutes."
+    },
+    {
+     "kind": "sentence",
+     "text": "If a part has to be ordered, expect a second visit two to five business days later."
+    }
+   ]
+  },
+  {
+   "id": "faq#is-it-worth-repairing-an-old-appliance",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Is it worth repairing an old appliance?",
+   "body": "As a rule of thumb, a repair makes sense when it costs less than half the price of a similar new appliance and the appliance is under about 10 years old (12 for fridges). The technician will tell you if a repair doesn't make sense.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "As a rule of thumb, a repair makes sense when it costs less than half the price of a similar new appliance and the appliance is under about 10 years old (12 for fridges)."
+    },
+    {
+     "kind": "sentence",
+     "text": "The technician will tell you if a repair doesn't make sense."
+    }
+   ]
+  },
+  {
+   "id": "faq#do-you-give-quotes-over-the-phone",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Do you give quotes over the phone?",
+   "body": "We can give the fixed price for the repairs on our price list. For anything else we need to see the appliance, because the same symptom can have several causes.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "We can give the fixed price for the repairs on our price list."
+    },
+    {
+     "kind": "sentence",
+     "text": "For anything else we need to see the appliance, because the same symptom can have several causes."
+    }
+   ]
+  },
+  {
+   "id": "faq#can-i-supply-my-own-part",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Can I supply my own part?",
+   "body": "Yes, but we can only warranty the labour, not the part, and if the part turns out to be wrong or faulty the visit is still charged.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Yes, but we can only warranty the labour, not the part, and if the part turns out to be wrong or faulty the visit is still charged."
+    }
+   ]
+  },
+  {
+   "id": "faq#do-i-need-to-empty-the-fridge-or-washer",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Do I need to empty the fridge or washer?",
+   "body": "For fridge repairs, move food to a cooler if the fridge is already warm. For washers and dishwashers, remove clothes or dishes and, if you can, bail out standing water before we arrive.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "For fridge repairs, move food to a cooler if the fridge is already warm."
+    },
+    {
+     "kind": "sentence",
+     "text": "For washers and dishwashers, remove clothes or dishes and, if you can, bail out standing water before we arrive."
+    }
+   ]
+  },
+  {
+   "id": "faq#do-you-install-new-appliances",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Do you install new appliances?",
+   "body": "Yes: washers, dryers, ranges and dishwashers, for $149. We can also take the old appliance away for $45. We do not do gas line work; a licensed gas fitter must connect a new gas range.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Yes: washers, dryers, ranges and dishwashers, for $149."
+    },
+    {
+     "kind": "sentence",
+     "text": "We can also take the old appliance away for $45."
+    },
+    {
+     "kind": "sentence",
+     "text": "We do not do gas line work; a licensed gas fitter must connect a new gas range."
+    }
+   ]
+  },
+  {
+   "id": "faq#do-you-serve-my-area",
+   "doc": "faq",
+   "docTitle": "FAQ",
+   "updated": "2026-11-20",
+   "heading": "Do you serve my area?",
+   "body": "Our main area is Mississauga, Oakville, Brampton and Etobicoke. We also come to Milton, Burlington and Georgetown for a higher service call fee. See the price list for details.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Our main area is Mississauga, Oakville, Brampton and Etobicoke."
+    },
+    {
+     "kind": "sentence",
+     "text": "We also come to Milton, Burlington and Georgetown for a higher service call fee."
+    },
+    {
+     "kind": "sentence",
+     "text": "See the price list for details."
+    }
+   ]
+  },
+  {
+   "id": "policies#repair-warranty",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Repair warranty",
+   "body": "Every repair comes with a 90-day warranty on parts and labour, starting on the day of the repair. If the same problem comes back within 90 days, we fix it at no charge, including the visit.\n\nParts we install that carry a longer maker's warranty (for example a 1-year compressor warranty) keep that warranty for the part; labour after 90 days is charged at normal rates.\n\nThe warranty does not cover a different fault on the same appliance, damage from misuse, power surges or flooding, or a repair done by someone else after our visit.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Every repair comes with a 90-day warranty on parts and labour, starting on the day of the repair."
+    },
+    {
+     "kind": "sentence",
+     "text": "If the same problem comes back within 90 days, we fix it at no charge, including the visit."
+    },
+    {
+     "kind": "sentence",
+     "text": "Parts we install that carry a longer maker's warranty (for example a 1-year compressor warranty) keep that warranty for the part; labour after 90 days is charged at normal rates."
+    },
+    {
+     "kind": "sentence",
+     "text": "The warranty does not cover a different fault on the same appliance, damage from misuse, power surges or flooding, or a repair done by someone else after our visit."
+    }
+   ]
+  },
+  {
+   "id": "policies#making-a-warranty-claim",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Making a warranty claim",
+   "body": "Call or email within the 90 days with your invoice number (it starts with HL-). We book a visit within three business days. Keep the invoice; it is your proof of the repair date.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Call or email within the 90 days with your invoice number (it starts with HL-)."
+    },
+    {
+     "kind": "sentence",
+     "text": "We book a visit within three business days."
+    },
+    {
+     "kind": "sentence",
+     "text": "Keep the invoice; it is your proof of the repair date."
+    }
+   ]
+  },
+  {
+   "id": "policies#cancelling-or-moving-a-visit",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Cancelling or moving a visit",
+   "body": "You can cancel or move a visit at no charge up to 24 hours before the arrival window starts. With less than 24 hours' notice, or if nobody is home when the technician arrives, there is a $45 late-cancellation fee. Care Plan members are not charged the fee once a year.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "You can cancel or move a visit at no charge up to 24 hours before the arrival window starts."
+    },
+    {
+     "kind": "sentence",
+     "text": "With less than 24 hours' notice, or if nobody is home when the technician arrives, there is a $45 late-cancellation fee."
+    },
+    {
+     "kind": "sentence",
+     "text": "Care Plan members are not charged the fee once a year."
+    }
+   ]
+  },
+  {
+   "id": "policies#refunds",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Refunds",
+   "body": "If you paid a parts deposit and cancel before the part is ordered, the deposit is refunded in full. Once a part is ordered, special-order parts can't be returned and the deposit is kept; common parts are refunded less a 15% restocking fee. Refunds go back to the card used, within 10 business days. Service call fees are not refunded once the technician has done the diagnosis.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "If you paid a parts deposit and cancel before the part is ordered, the deposit is refunded in full."
+    },
+    {
+     "kind": "sentence",
+     "text": "Once a part is ordered, special-order parts can't be returned and the deposit is kept; common parts are refunded less a 15% restocking fee."
+    },
+    {
+     "kind": "sentence",
+     "text": "Refunds go back to the card used, within 10 business days."
+    },
+    {
+     "kind": "sentence",
+     "text": "Service call fees are not refunded once the technician has done the diagnosis."
+    }
+   ]
+  },
+  {
+   "id": "policies#cancelling-a-care-plan",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Cancelling a Care Plan",
+   "body": "Monthly plans can be cancelled any time by phone or email and stop at the end of the month already paid. Yearly plans cancelled within 30 days are refunded in full if no visit was used; after that, the unused months are refunded less any member discounts already given.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Monthly plans can be cancelled any time by phone or email and stop at the end of the month already paid."
+    },
+    {
+     "kind": "sentence",
+     "text": "Yearly plans cancelled within 30 days are refunded in full if no visit was used; after that, the unused months are refunded less any member discounts already given."
+    }
+   ]
+  },
+  {
+   "id": "policies#complaints",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Complaints",
+   "body": "If something went wrong, email care@harbourline.example or call and ask for the service manager. We reply within two business days. If we can't agree, you can contact Consumer Protection Ontario.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "If something went wrong, email care@harbourline.example or call and ask for the service manager."
+    },
+    {
+     "kind": "sentence",
+     "text": "We reply within two business days."
+    },
+    {
+     "kind": "sentence",
+     "text": "If we can't agree, you can contact Consumer Protection Ontario."
+    }
+   ]
+  },
+  {
+   "id": "policies#privacy",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Privacy",
+   "body": "We keep your name, address, phone, email, appliance details and visit history to book and carry out repairs and handle warranty claims. We do not sell your information. Card numbers are handled by our payment provider and are never stored by us. Visit records are kept for seven years for tax reasons. You can ask for a copy of your record or ask us to correct it by emailing privacy@harbourline.example.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "We keep your name, address, phone, email, appliance details and visit history to book and carry out repairs and handle warranty claims."
+    },
+    {
+     "kind": "sentence",
+     "text": "We do not sell your information."
+    },
+    {
+     "kind": "sentence",
+     "text": "Card numbers are handled by our payment provider and are never stored by us."
+    },
+    {
+     "kind": "sentence",
+     "text": "Visit records are kept for seven years for tax reasons."
+    },
+    {
+     "kind": "sentence",
+     "text": "You can ask for a copy of your record or ask us to correct it by emailing privacy@harbourline.example."
+    }
+   ]
+  },
+  {
+   "id": "policies#safety",
+   "doc": "policies",
+   "docTitle": "Policies",
+   "updated": "2026-11-02",
+   "heading": "Safety",
+   "body": "If you smell gas, leave the home and call your gas utility from outside; do not book a repair first. Unplug an appliance or switch off its breaker if it sparks, smokes or trips the breaker again. Technicians can refuse to work where it is unsafe, for example with exposed wiring or active water leaks, until the hazard is fixed.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "If you smell gas, leave the home and call your gas utility from outside; do not book a repair first."
+    },
+    {
+     "kind": "sentence",
+     "text": "Unplug an appliance or switch off its breaker if it sparks, smokes or trips the breaker again."
+    },
+    {
+     "kind": "sentence",
+     "text": "Technicians can refuse to work where it is unsafe, for example with exposed wiring or active water leaks, until the hazard is fixed."
+    }
+   ]
+  },
+  {
+   "id": "price-list#service-call-fee",
+   "doc": "price-list",
+   "docTitle": "Price list",
+   "updated": "2026-11-02",
+   "heading": "Service call fee",
+   "body": "A service call is $89 in our main service area (Mississauga, Oakville, Brampton and Etobicoke). It covers travel, the diagnosis and the first 30 minutes on site. If you go ahead with the repair on the same visit, the $89 is taken off the repair price.\n\nOutside the main service area (Milton, Burlington, Georgetown) the service call is $119. We do not travel past Hamilton or Vaughan.\n\nEvening visits (after 6 PM) and Saturday visits add $40. We do not work on Sundays or statutory holidays.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "A service call is $89 in our main service area (Mississauga, Oakville, Brampton and Etobicoke)."
+    },
+    {
+     "kind": "sentence",
+     "text": "It covers travel, the diagnosis and the first 30 minutes on site."
+    },
+    {
+     "kind": "sentence",
+     "text": "If you go ahead with the repair on the same visit, the $89 is taken off the repair price."
+    },
+    {
+     "kind": "sentence",
+     "text": "Outside the main service area (Milton, Burlington, Georgetown) the service call is $119."
+    },
+    {
+     "kind": "sentence",
+     "text": "We do not travel past Hamilton or Vaughan."
+    },
+    {
+     "kind": "sentence",
+     "text": "Evening visits (after 6 PM) and Saturday visits add $40."
+    },
+    {
+     "kind": "sentence",
+     "text": "We do not work on Sundays or statutory holidays."
+    }
+   ]
+  },
+  {
+   "id": "price-list#labour",
+   "doc": "price-list",
+   "docTitle": "Price list",
+   "updated": "2026-11-02",
+   "heading": "Labour",
+   "body": "After the first 30 minutes, labour is $34 per 15 minutes, rounded to the nearest 15 minutes. Most repairs take 45 to 90 minutes.\n\nA second technician, needed for built-in fridges and wall ovens over 90 kg, is $65 per visit.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "After the first 30 minutes, labour is $34 per 15 minutes, rounded to the nearest 15 minutes."
+    },
+    {
+     "kind": "sentence",
+     "text": "Most repairs take 45 to 90 minutes."
+    },
+    {
+     "kind": "sentence",
+     "text": "A second technician, needed for built-in fridges and wall ovens over 90 kg, is $65 per visit."
+    }
+   ]
+  },
+  {
+   "id": "price-list#common-repairs",
+   "doc": "price-list",
+   "docTitle": "Price list",
+   "updated": "2026-11-02",
+   "heading": "Common repairs",
+   "body": "These are fixed prices for the repairs we do most. They include the part, labour and a 90-day warranty, and already include the service call fee.\n\n| Repair | Price |\n|---|---|\n| Washer drain pump | $245 |\n| Washer door lock (front loader) | $215 |\n| Dryer heating element | $229 |\n| Dryer belt and idler pulley | $189 |\n| Dishwasher drain pump | $239 |\n| Dishwasher door gasket | $175 |\n| Fridge defrost heater or thermostat | $259 |\n| Fridge water inlet valve | $219 |\n| Oven bake or broil element | $199 |\n| Gas range igniter | $209 |\n\nRepairs not on this list are quoted on site before any work starts.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "These are fixed prices for the repairs we do most."
+    },
+    {
+     "kind": "sentence",
+     "text": "They include the part, labour and a 90-day warranty, and already include the service call fee."
+    },
+    {
+     "kind": "row",
+     "text": "Washer drain pump, Price: $245"
+    },
+    {
+     "kind": "row",
+     "text": "Washer door lock (front loader), Price: $215"
+    },
+    {
+     "kind": "row",
+     "text": "Dryer heating element, Price: $229"
+    },
+    {
+     "kind": "row",
+     "text": "Dryer belt and idler pulley, Price: $189"
+    },
+    {
+     "kind": "row",
+     "text": "Dishwasher drain pump, Price: $239"
+    },
+    {
+     "kind": "row",
+     "text": "Dishwasher door gasket, Price: $175"
+    },
+    {
+     "kind": "row",
+     "text": "Fridge defrost heater or thermostat, Price: $259"
+    },
+    {
+     "kind": "row",
+     "text": "Fridge water inlet valve, Price: $219"
+    },
+    {
+     "kind": "row",
+     "text": "Oven bake or broil element, Price: $199"
+    },
+    {
+     "kind": "row",
+     "text": "Gas range igniter, Price: $209"
+    },
+    {
+     "kind": "sentence",
+     "text": "Repairs not on this list are quoted on site before any work starts."
+    }
+   ]
+  },
+  {
+   "id": "price-list#parts",
+   "doc": "price-list",
+   "docTitle": "Price list",
+   "updated": "2026-11-02",
+   "heading": "Parts",
+   "body": "Parts not on the fixed-price list are charged at the supplier price plus 25%. We use original (OEM) parts when they are available within five business days; otherwise we offer a quality replacement part and say so on the quote.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Parts not on the fixed-price list are charged at the supplier price plus 25%."
+    },
+    {
+     "kind": "sentence",
+     "text": "We use original (OEM) parts when they are available within five business days; otherwise we offer a quality replacement part and say so on the quote."
+    }
+   ]
+  },
+  {
+   "id": "price-list#care-plan-membership",
+   "doc": "price-list",
+   "docTitle": "Price list",
+   "updated": "2026-11-02",
+   "heading": "Care Plan membership",
+   "body": "The Harbourline Care Plan is $14.99 per month or $149 per year, for one home. It includes:\n\n- No service call fee on up to two visits a year\n- 15% off labour and parts\n- One yearly check-up of up to three appliances (dryer vent cleaning included)\n- Priority booking: a visit within two business days when the problem is reported before noon\n\nThe plan can be cancelled any time; see Cancelling a Care Plan in the policies.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "The Harbourline Care Plan is $14.99 per month or $149 per year, for one home."
+    },
+    {
+     "kind": "sentence",
+     "text": "It includes:"
+    },
+    {
+     "kind": "item",
+     "text": "No service call fee on up to two visits a year"
+    },
+    {
+     "kind": "item",
+     "text": "15% off labour and parts"
+    },
+    {
+     "kind": "item",
+     "text": "One yearly check-up of up to three appliances (dryer vent cleaning included)"
+    },
+    {
+     "kind": "item",
+     "text": "Priority booking: a visit within two business days when the problem is reported before noon"
+    },
+    {
+     "kind": "sentence",
+     "text": "The plan can be cancelled any time; see Cancelling a Care Plan in the policies."
+    }
+   ]
+  },
+  {
+   "id": "price-list#other-services",
+   "doc": "price-list",
+   "docTitle": "Price list",
+   "updated": "2026-11-02",
+   "heading": "Other services",
+   "body": "| Service | Price |\n|---|---|\n| Dryer vent cleaning (up to 4 m of duct) | $129 |\n| Appliance install (washer, dryer, range, dishwasher) | $149 |\n| Haul away an old appliance (with an install) | $45 |\n| Written condition report for insurance or a home sale | $75 |",
+   "pieces": [
+    {
+     "kind": "row",
+     "text": "Dryer vent cleaning (up to 4 m of duct), Price: $129"
+    },
+    {
+     "kind": "row",
+     "text": "Appliance install (washer, dryer, range, dishwasher), Price: $149"
+    },
+    {
+     "kind": "row",
+     "text": "Haul away an old appliance (with an install), Price: $45"
+    },
+    {
+     "kind": "row",
+     "text": "Written condition report for insurance or a home sale, Price: $75"
+    }
+   ]
+  },
+  {
+   "id": "service-terms#booking-a-visit",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "Booking a visit",
+   "body": "You can book by phone at (905) 555-0148, by email at bookings@harbourline.example, or with the online form. We need your name, address, phone number, the appliance brand and model number, and a short description of the problem.\n\nThe model number is usually on a sticker inside the door (washers, dishwashers, fridges), on the back panel (dryers) or under the cooktop (ranges). A photo of the sticker is enough.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "You can book by phone at (905) 555-0148, by email at bookings@harbourline.example, or with the online form."
+    },
+    {
+     "kind": "sentence",
+     "text": "We need your name, address, phone number, the appliance brand and model number, and a short description of the problem."
+    },
+    {
+     "kind": "sentence",
+     "text": "The model number is usually on a sticker inside the door (washers, dishwashers, fridges), on the back panel (dryers) or under the cooktop (ranges)."
+    },
+    {
+     "kind": "sentence",
+     "text": "A photo of the sticker is enough."
+    }
+   ]
+  },
+  {
+   "id": "service-terms#arrival-windows",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "Arrival windows",
+   "body": "We book visits in three-hour windows: 8–11 AM, 11 AM–2 PM, 2–5 PM, and on weekdays 5–8 PM. The technician texts you about 30 minutes before arriving. If we are going to miss the window, we call you before the window ends and offer a new time or a $25 credit on the visit.\n\nAn adult (18 or older) must be home for the whole visit.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "We book visits in three-hour windows: 8–11 AM, 11 AM–2 PM, 2–5 PM, and on weekdays 5–8 PM."
+    },
+    {
+     "kind": "sentence",
+     "text": "The technician texts you about 30 minutes before arriving."
+    },
+    {
+     "kind": "sentence",
+     "text": "If we are going to miss the window, we call you before the window ends and offer a new time or a $25 credit on the visit."
+    },
+    {
+     "kind": "sentence",
+     "text": "An adult (18 or older) must be home for the whole visit."
+    }
+   ]
+  },
+  {
+   "id": "service-terms#what-happens-on-the-visit",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "What happens on the visit",
+   "body": "The technician finds the cause, then gives you a written quote before doing any work beyond the first 30 minutes. Nothing is repaired without your approval. If you decide not to go ahead, you pay only the service call fee.\n\nIf the repair would cost more than half the price of a similar new appliance, the technician will tell you so you can decide whether a repair makes sense.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "The technician finds the cause, then gives you a written quote before doing any work beyond the first 30 minutes."
+    },
+    {
+     "kind": "sentence",
+     "text": "Nothing is repaired without your approval."
+    },
+    {
+     "kind": "sentence",
+     "text": "If you decide not to go ahead, you pay only the service call fee."
+    },
+    {
+     "kind": "sentence",
+     "text": "If the repair would cost more than half the price of a similar new appliance, the technician will tell you so you can decide whether a repair makes sense."
+    }
+   ]
+  },
+  {
+   "id": "service-terms#parts-on-order",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "Parts on order",
+   "body": "When a part is not on the van, we order it and book a return visit. Parts usually arrive in two to five business days. For parts over $150 we take a deposit of half the part price, which is taken off the final bill. The return visit has no new service call fee.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "When a part is not on the van, we order it and book a return visit."
+    },
+    {
+     "kind": "sentence",
+     "text": "Parts usually arrive in two to five business days."
+    },
+    {
+     "kind": "sentence",
+     "text": "For parts over $150 we take a deposit of half the part price, which is taken off the final bill."
+    },
+    {
+     "kind": "sentence",
+     "text": "The return visit has no new service call fee."
+    }
+   ]
+  },
+  {
+   "id": "service-terms#payment",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "Payment",
+   "body": "Payment is due when the work is done. We accept debit, Visa, Mastercard, American Express and e-transfer to payments@harbourline.example. We do not accept cash or cheques. Business customers with an account can pay invoices within 30 days.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Payment is due when the work is done."
+    },
+    {
+     "kind": "sentence",
+     "text": "We accept debit, Visa, Mastercard, American Express and e-transfer to payments@harbourline.example."
+    },
+    {
+     "kind": "sentence",
+     "text": "We do not accept cash or cheques."
+    },
+    {
+     "kind": "sentence",
+     "text": "Business customers with an account can pay invoices within 30 days."
+    }
+   ]
+  },
+  {
+   "id": "service-terms#access-and-pets",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "Access and pets",
+   "body": "Please clear a path to the appliance and keep pets in another room. If the appliance can't be reached safely (for example a stacked unit in a closet with no room to pull it out), the technician may need a second visit with a second technician.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "Please clear a path to the appliance and keep pets in another room."
+    },
+    {
+     "kind": "sentence",
+     "text": "If the appliance can't be reached safely (for example a stacked unit in a closet with no room to pull it out), the technician may need a second visit with a second technician."
+    }
+   ]
+  },
+  {
+   "id": "service-terms#our-responsibility",
+   "doc": "service-terms",
+   "docTitle": "Service terms",
+   "updated": "2026-10-15",
+   "heading": "Our responsibility",
+   "body": "We take care to protect your floors and surroundings. We are not responsible for damage caused by an appliance that was already leaking or faulty before the visit, or for food lost while a fridge or freezer is not working. Our liability for any visit is limited to the amount paid for that visit, except where the law says otherwise.",
+   "pieces": [
+    {
+     "kind": "sentence",
+     "text": "We take care to protect your floors and surroundings."
+    },
+    {
+     "kind": "sentence",
+     "text": "We are not responsible for damage caused by an appliance that was already leaking or faulty before the visit, or for food lost while a fridge or freezer is not working."
+    },
+    {
+     "kind": "sentence",
+     "text": "Our liability for any visit is limited to the amount paid for that visit, except where the law says otherwise."
+    }
+   ]
+  }
+ ]
+}
