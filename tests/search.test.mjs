@@ -79,3 +79,11 @@ test("docs/corpus.json is up to date", () => {
   const built = JSON.parse(readFileSync("docs/corpus.json", "utf8"));
   assert.deepEqual(built.sections, JSON.parse(JSON.stringify(sections)));
 });
+
+test("match label follows how much of the question the passage holds", () => {
+  const ix = buildIndex(loadSections());
+  const cash = answer(ix, "Do you take cash?");
+  assert.ok(cash.found && cash.cover >= 0.6);
+  const call = answer(ix, "How much is a service call?");
+  assert.equal(call.strength, "strong");
+});

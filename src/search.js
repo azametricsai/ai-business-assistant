@@ -88,12 +88,15 @@ export function answer(index, question) {
   if (last && last.text.endsWith(":")) {
     for (let i = last.i + 1; i < scored.length && scored[i].kind === "item"; i++) quote.push(scored[i]);
   }
-  const strength = top.score >= 8 ? "strong" : top.score >= 4.5 ? "fair" : "weak";
+  // How much of the question the passage holds, not the raw score: a short question ("Do you take
+  // cash?") scores low on BM25 even when the passage answers it exactly.
+  const strength = top.cover >= 0.85 && top.score >= 3.5 ? "strong" : top.cover >= 0.55 ? "fair" : "weak";
   return {
     found: true,
     section: top.section,
     quote: quote.map((p) => p.text),
     score: Number(top.score.toFixed(2)),
+    cover: Number(top.cover.toFixed(2)),
     strength,
     matched: top.matched,
     related: hits.slice(1, 4).map((h) => h.section),
