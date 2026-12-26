@@ -6,6 +6,23 @@ Answers questions about a company's own documents, quoting the passage each answ
 
 Work in progress. The sample documents are in [`content/`](content/): a made-up appliance repair company, **Harbourline Appliance Service (sample company)**. Nothing in them is real.
 
+**Try it:** https://azametricsai.github.io/ai-business-assistant/
+
+![The question page: a quoted answer with its source, and a question the documents don't cover](docs/screenshot.png)
+
+## The page
+
+- Type a question or pick one of the suggestions. The answer is the passage itself, with the question's words
+  marked, a label for how much of the question the passage holds (close, partial or loose match) and a link to
+  its source.
+- The link opens the document beside the chat at that section, with the quoted sentences or table row marked, so
+  the answer can be checked in its context. **Documents** opens them for browsing.
+- A question the documents don't cover gets "Not in the documents" and the nearest sections, never a made-up reply.
+- Light and dark, works on a phone, keyboard friendly. Questions stay in the browser: nothing is sent or stored.
+
+`node scripts/build-site.mjs` builds the page into `_site/` (page + search code + corpus + evaluation score); the
+`pages` workflow does the same on every push to `main` after the tests pass, and publishes it.
+
 ## How answers are found
 
 No language model and no API key: the search runs on the reader's own device.
