@@ -77,22 +77,26 @@ It is plain rules: weighted phrases per tray, with the phrases that decided it k
 call is easy to see. No language model. An email where nothing is clear goes to Other for a person to read, and an
 unhappy customer who also asks for a visit goes to Complaint, because a person should answer that one first.
 
-Sample emails, all made up: [`content/inbox/emails.json`](content/inbox/emails.json) (32) and a held-out set,
-[`eval/inbox-holdout.json`](eval/inbox-holdout.json) (16), written after the rules and not used to change them.
-`npm run eval:inbox` (add `-- --holdout` for the second set) lists every miss.
+Sample emails, all made up: [`content/inbox/emails.json`](content/inbox/emails.json) (48, the ones the rules
+were tuned on) and a held-out set, [`eval/inbox-holdout.json`](eval/inbox-holdout.json) (20), written after the
+rules and not used to change them. `npm run eval:inbox` (add `-- --holdout` for the second set) lists every miss.
 
-| | Sample inbox (rules written on it) | Held-out |
+| | Tuning emails (48) | Held-out (20) |
 |---|---:|---:|
-| Right tray | 32 / 32 | **6 / 16 (38%)** |
-| Name | 32 / 32 | 16 / 16 |
-| Invoice number | 32 / 32 | 16 / 16 |
-| Appliance and brand | 32 / 32 | 16 / 16 |
-| Dates | 32 / 32 | 14 / 16 |
+| Right tray | 48 / 48 | **17 / 20 (85%)** |
+| Name | 48 / 48 | 20 / 20 |
+| Invoice number | 48 / 48 | 20 / 20 |
+| Appliance and brand | 48 / 48 | 20 / 20 |
+| Dates | 48 / 48 | 20 / 20 |
 
-The held-out score is the one that counts, and it is low: the rules know the phrases of the 32 sample emails and
-not much else. "What are your rates", "do you have any openings", "can I change my visit", "nobody showed up"
-all go to the wrong tray. Dates miss "Tuesday the 22nd" and the second day in "December 22 or 23".
-Next: wider wording per tray, then a fresh held-out set so the score stays honest.
+The held-out score is the one that counts. The first held-out set scored 6 / 16: the rules knew the phrases of
+the first 32 emails and not much else ("what are your rates", "any openings", "can I change my visit", "nobody
+showed up" all went to the wrong tray, and dates missed "Tuesday the 22nd" and the second day in
+"December 22 or 23"). Those misses were used to widen the rules, so that set is now tuning data and a new one
+was written. Its three misses go to Other, which is the safe side (a person reads Other):
+"could someone look at it Wednesday the 30th" (no booking word), a complaint about a mess left behind (no
+complaint word) and "is the technician still coming". The same person wrote the rules and the emails, so a real
+inbox would score lower; Other is there for that.
 
 ## License
 

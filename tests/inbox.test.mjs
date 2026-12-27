@@ -65,8 +65,8 @@ test("CSV is safe to open in a spreadsheet", () => {
 // The numbers in the README. The held-out set is the honest one; the sample inbox is what the rules were written on.
 test("inbox scores at least what the README says", () => {
   const dev = evaluateInbox(load("content/inbox/emails.json"));
-  assert.ok(dev.category_right >= 31, `sample inbox ${dev.category_right}/${dev.total}`);
+  assert.ok(dev.category_right >= 47, `sample inbox ${dev.category_right}/${dev.total}`);
   const hold = evaluateInbox(load("eval/inbox-holdout.json"));
-  assert.ok(hold.category_right >= 6, `held-out ${hold.category_right}/${hold.total}`);
+  assert.ok(hold.category_right >= 17, `held-out ${hold.category_right}/${hold.total}`);
   assert.ok(hold.fields.order === hold.total);
 });
