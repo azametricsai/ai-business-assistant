@@ -68,6 +68,32 @@ The misses, kept in the set on purpose (`npm run eval` lists them):
 A test fails if a change makes these
 scores worse.
 
+## Inbox sorter (in progress)
+
+[`src/inbox.js`](src/inbox.js) puts a customer email into one of four trays (**booking or job**, **complaint**,
+**quote request**, **other**) and pulls out what a person would copy into the job system: name and email, phone,
+invoice number (`HL-…`), appliance and brand, and any dates written in the email (as given, plus a full date).
+It is plain rules: weighted phrases per tray, with the phrases that decided it kept next to every result so a wrong
+call is easy to see. No language model. An email where nothing is clear goes to Other for a person to read, and an
+unhappy customer who also asks for a visit goes to Complaint, because a person should answer that one first.
+
+Sample emails, all made up: [`content/inbox/emails.json`](content/inbox/emails.json) (32) and a held-out set,
+[`eval/inbox-holdout.json`](eval/inbox-holdout.json) (16), written after the rules and not used to change them.
+`npm run eval:inbox` (add `-- --holdout` for the second set) lists every miss.
+
+| | Sample inbox (rules written on it) | Held-out |
+|---|---:|---:|
+| Right tray | 32 / 32 | **6 / 16 (38%)** |
+| Name | 32 / 32 | 16 / 16 |
+| Invoice number | 32 / 32 | 16 / 16 |
+| Appliance and brand | 32 / 32 | 16 / 16 |
+| Dates | 32 / 32 | 14 / 16 |
+
+The held-out score is the one that counts, and it is low: the rules know the phrases of the 32 sample emails and
+not much else. "What are your rates", "do you have any openings", "can I change my visit", "nobody showed up"
+all go to the wrong tray. Dates miss "Tuesday the 22nd" and the second day in "December 22 or 23".
+Next: wider wording per tray, then a fresh held-out set so the score stays honest.
+
 ## License
 
 MIT

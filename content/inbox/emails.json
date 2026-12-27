@@ -1,0 +1,261 @@
+{
+  "note": "Sample customer emails for the made-up Harbourline Appliance Service. Every name, address, phone number and invoice number is invented. 'expect' is what a person sorting the inbox would write down; the evaluation compares the sorter against it.",
+  "emails": [
+    {
+      "id": "m01",
+      "from": "Priya Raman <priya.raman@example.com>",
+      "subject": "Book a repair - washer not draining",
+      "received": "2026-12-01T08:12",
+      "body": "Hi,\n\nOur front load washer (LG) stopped draining last night, there's water sitting in the drum. Could I book a technician for Thursday Dec 3 or Friday Dec 4? Mornings are best.\n\nThanks,\nPriya Raman\n905-555-0142",
+      "expect": { "category": "order", "name": "Priya Raman", "order": "", "product": "LG washer", "dates": ["Dec 3", "Dec 4"] }
+    },
+    {
+      "id": "m02",
+      "from": "Tom Baird <tbaird@example.net>",
+      "subject": "How much for a dryer belt?",
+      "received": "2026-12-01T09:40",
+      "body": "Hello, my Whirlpool dryer is making a squealing noise and then the drum stops turning. I think it's the belt. What would it cost to replace the belt? Just want a price before I book.\n\nTom",
+      "expect": { "category": "quote", "name": "Tom Baird", "order": "", "product": "Whirlpool dryer", "dates": [] }
+    },
+    {
+      "id": "m03",
+      "from": "Grace Okafor <grace.okafor@example.com>",
+      "subject": "Fridge still not cold after your visit",
+      "received": "2026-12-02T07:55",
+      "body": "Your technician replaced the defrost heater on our Samsung fridge on November 24 (invoice HL-20431). It worked for a week and now it's warm again. I paid $259 and this is not acceptable. I want someone out here this week at no charge.\n\nGrace Okafor",
+      "expect": { "category": "complaint", "name": "Grace Okafor", "order": "HL-20431", "product": "Samsung fridge", "dates": ["November 24"] }
+    },
+    {
+      "id": "m04",
+      "from": "Daniel Ferreira <dan.ferreira@example.org>",
+      "subject": "Quote for dishwasher",
+      "received": "2026-12-02T12:20",
+      "body": "Hi there,\nCan you give me a quote to fix a Bosch dishwasher that leaks from the door? The gasket looks torn. Model SHE53C85N.\n\nRegards,\nDaniel Ferreira",
+      "expect": { "category": "quote", "name": "Daniel Ferreira", "order": "", "product": "Bosch dishwasher", "dates": [] }
+    },
+    {
+      "id": "m05",
+      "from": "Linh Tran <linh.tran@example.com>",
+      "subject": "Job opening?",
+      "received": "2026-12-02T15:03",
+      "body": "Hello, are you hiring technicians at the moment? I have 6 years of experience with residential appliances and I'm licensed. Who should I send my resume to?\n\nLinh Tran",
+      "expect": { "category": "other", "name": "Linh Tran", "order": "", "product": "", "dates": [] }
+    },
+    {
+      "id": "m06",
+      "from": "Mark Ellison <mark.ellison@example.com>",
+      "subject": "Reschedule my appointment",
+      "received": "2026-12-03T06:48",
+      "body": "Hi, I have a visit booked for Tuesday Dec 8 for my GE oven (bake element). Something came up at work, can we move it to Wednesday Dec 9 instead? Afternoon is fine.\n\nThanks\nMark",
+      "expect": { "category": "order", "name": "Mark Ellison", "order": "", "product": "GE oven", "dates": ["Dec 8", "Dec 9"] }
+    },
+    {
+      "id": "m07",
+      "from": "Sandra Kowalczyk <s.kowalczyk@example.net>",
+      "subject": "Technician was 3 hours late",
+      "received": "2026-12-03T17:30",
+      "body": "I took the morning off work for an 8 to 12 window and your tech arrived at 3:10 PM with no call. Very disappointed. The repair on the Maytag washer was fine but I lost half a day of pay. I'd like the service call fee refunded. Invoice HL-20517.\n\nSandra Kowalczyk",
+      "expect": { "category": "complaint", "name": "Sandra Kowalczyk", "order": "HL-20517", "product": "Maytag washer", "dates": [] }
+    },
+    {
+      "id": "m08",
+      "from": "Omar Haddad <omar.haddad@example.com>",
+      "subject": "Gas range igniter",
+      "received": "2026-12-04T10:05",
+      "body": "Hello,\nThe front left burner on my Frigidaire gas range keeps clicking but won't light. Please book me in for a repair. I'm free Monday December 7 any time.\n\nOmar Haddad\n416-555-0199",
+      "expect": { "category": "order", "name": "Omar Haddad", "order": "", "product": "Frigidaire range", "dates": ["December 7"] }
+    },
+    {
+      "id": "m09",
+      "from": "Julie Martin <julie.martin@example.org>",
+      "subject": "Price for fridge water valve",
+      "received": "2026-12-04T13:44",
+      "body": "Hi! How much do you charge to replace the water inlet valve on a KitchenAid fridge? The ice maker isn't getting any water. Also is the service call fee included in that?\n\nJulie",
+      "expect": { "category": "quote", "name": "Julie Martin", "order": "", "product": "KitchenAid fridge", "dates": [] }
+    },
+    {
+      "id": "m10",
+      "from": "Robert Chen <rchen@example.com>",
+      "subject": "Invoice copy please",
+      "received": "2026-12-05T09:10",
+      "body": "Good morning. Could you email me a copy of invoice HL-20388? I need it for my home insurance claim. Thank you.\n\nRobert Chen",
+      "expect": { "category": "other", "name": "Robert Chen", "order": "HL-20388", "product": "", "dates": [] }
+    },
+    {
+      "id": "m11",
+      "from": "Aisha Mohamed <aisha.m@example.net>",
+      "subject": "Warranty claim - dryer element again",
+      "received": "2026-12-05T11:25",
+      "body": "Hello, you replaced the heating element on our Kenmore dryer on Oct 30, invoice HL-20102. It's not heating again. That's still inside the 90 days, so please book a warranty visit. Any day next week works.\n\nAisha Mohamed",
+      "expect": { "category": "order", "name": "Aisha Mohamed", "order": "HL-20102", "product": "Kenmore dryer", "dates": ["Oct 30"] }
+    },
+    {
+      "id": "m12",
+      "from": "Kevin O'Brien <kevin.obrien@example.com>",
+      "subject": "Very unhappy",
+      "received": "2026-12-06T20:14",
+      "body": "Second time I'm writing about this. The technician scratched our new floor moving the dishwasher out and nobody has called me back. This is terrible service. Job number HL-20560, Electrolux dishwasher.\n\nKevin O'Brien",
+      "expect": { "category": "complaint", "name": "Kevin O'Brien", "order": "HL-20560", "product": "Electrolux dishwasher", "dates": [] }
+    },
+    {
+      "id": "m13",
+      "from": "Mei Lin <mei.lin@example.org>",
+      "subject": "Care Plan",
+      "received": "2026-12-07T08:02",
+      "body": "Hi, I read about your Care Plan membership. Does it cover two homes, my condo and my parents' house? And can I pay monthly?\n\nThank you,\nMei Lin",
+      "expect": { "category": "other", "name": "Mei Lin", "order": "", "product": "", "dates": [] }
+    },
+    {
+      "id": "m14",
+      "from": "Steve Patel <steve.patel@example.com>",
+      "subject": "Need someone tomorrow",
+      "received": "2026-12-07T19:36",
+      "body": "Our Miele dishwasher shows a F24 error and won't run. Can you send someone tomorrow, December 8? I can be home all day. Address is in Streetsville.\n\n- Steve Patel",
+      "expect": { "category": "order", "name": "Steve Patel", "order": "", "product": "Miele dishwasher", "dates": ["December 8"] }
+    },
+    {
+      "id": "m15",
+      "from": "Nadia Rossi <nadia.rossi@example.net>",
+      "subject": "Estimate for 2 repairs",
+      "received": "2026-12-08T10:18",
+      "body": "Hello,\nI'm after an estimate for two things: the door lock on my Samsung front loader washer, and the drain pump on the same machine (it's slow to drain). Can you tell me roughly what both would cost if done in one visit?\n\nNadia Rossi",
+      "expect": { "category": "quote", "name": "Nadia Rossi", "order": "", "product": "Samsung washer", "dates": [] }
+    },
+    {
+      "id": "m16",
+      "from": "Ben Walsh <ben.walsh@example.com>",
+      "subject": "Re: your visit",
+      "received": "2026-12-08T14:51",
+      "body": "Just wanted to say thanks to Marco who came out on Dec 7. Fixed our Whirlpool fridge in 40 minutes and explained everything. Great service!\n\nBen Walsh",
+      "expect": { "category": "other", "name": "Ben Walsh", "order": "", "product": "Whirlpool fridge", "dates": ["Dec 7"] }
+    },
+    {
+      "id": "m17",
+      "from": "Fatima Siddiqui <fatima.s@example.org>",
+      "subject": "Charged twice",
+      "received": "2026-12-09T09:30",
+      "body": "Hi, I was charged twice for the same repair, invoice HL-20602, on December 4. My card statement shows two charges of $245. Please refund one of them as soon as possible. I'm quite upset that this happened.\n\nFatima Siddiqui",
+      "expect": { "category": "complaint", "name": "Fatima Siddiqui", "order": "HL-20602", "product": "", "dates": ["December 4"] }
+    },
+    {
+      "id": "m18",
+      "from": "Chris Dunn <chris.dunn@example.com>",
+      "subject": "Washer repair booking",
+      "received": "2026-12-09T16:07",
+      "body": "Hey, I'd like to schedule a repair for my Maytag top load washer, it won't spin. Is Saturday Dec 12 possible? If not then Monday Dec 14.\n\nChris",
+      "expect": { "category": "order", "name": "Chris Dunn", "order": "", "product": "Maytag washer", "dates": ["Dec 12", "Dec 14"] }
+    },
+    {
+      "id": "m19",
+      "from": "Helen Brooks <helen.brooks@example.net>",
+      "subject": "Is it worth fixing?",
+      "received": "2026-12-10T11:11",
+      "body": "My GE fridge is 14 years old and the compressor might be going. Before I pay for a visit, can you give me a ballpark figure for a compressor repair? If it's more than half the price of a new one I'll just replace it.\n\nHelen Brooks",
+      "expect": { "category": "quote", "name": "Helen Brooks", "order": "", "product": "GE fridge", "dates": [] }
+    },
+    {
+      "id": "m20",
+      "from": "Arjun Mehta <arjun.mehta@example.com>",
+      "subject": "Part ordered - any update?",
+      "received": "2026-12-10T15:42",
+      "body": "Hi, your technician came on December 2 for my LG dryer and said the part had to be ordered (invoice HL-20579). It's been over a week. When is the second visit? Please let me know the date.\n\nArjun Mehta",
+      "expect": { "category": "order", "name": "Arjun Mehta", "order": "HL-20579", "product": "LG dryer", "dates": ["December 2"] }
+    },
+    {
+      "id": "m21",
+      "from": "Olivia Grant <olivia.grant@example.org>",
+      "subject": "Partnership",
+      "received": "2026-12-11T09:00",
+      "body": "Hello, I manage three rental buildings in Mississauga (about 120 units). We're looking for a repair company to handle tenant appliance calls. Would you be open to a meeting to discuss a service agreement?\n\nBest regards,\nOlivia Grant\nProperty Manager",
+      "expect": { "category": "other", "name": "Olivia Grant", "order": "", "product": "", "dates": [] }
+    },
+    {
+      "id": "m22",
+      "from": "Pierre Gagnon <pierre.gagnon@example.com>",
+      "subject": "Oven not heating",
+      "received": "2026-12-11T18:25",
+      "body": "Bonjour, my KitchenAid wall oven won't heat past 200 degrees. I'd like to book a repair please, as soon as you can. We're hosting on Dec 19 so it needs to be before then.\n\nMerci,\nPierre Gagnon",
+      "expect": { "category": "order", "name": "Pierre Gagnon", "order": "", "product": "KitchenAid oven", "dates": ["Dec 19"] }
+    },
+    {
+      "id": "m23",
+      "from": "Laura Smith <laura.smith@example.net>",
+      "subject": "Rude technician",
+      "received": "2026-12-12T13:16",
+      "body": "I want to complain about the technician who came to repair our Bosch washer yesterday, December 11. He was rude to my mother and left without cleaning up. I expect an apology.\n\nLaura Smith",
+      "expect": { "category": "complaint", "name": "Laura Smith", "order": "", "product": "Bosch washer", "dates": ["December 11"] }
+    },
+    {
+      "id": "m24",
+      "from": "Victor Nguyen <victor.nguyen@example.com>",
+      "subject": "Microwave repair cost",
+      "received": "2026-12-13T10:33",
+      "body": "Hi, do you repair over-the-range microwaves? Mine is a Whirlpool and the turntable doesn't spin. What's the price for that kind of repair?\n\nVictor Nguyen",
+      "expect": { "category": "quote", "name": "Victor Nguyen", "order": "", "product": "Whirlpool microwave", "dates": [] }
+    },
+    {
+      "id": "m25",
+      "from": "Emily Carter <emily.carter@example.org>",
+      "subject": "Cancel my visit",
+      "received": "2026-12-14T07:20",
+      "body": "Hello, please cancel my appointment on Wednesday Dec 16. The fridge started working again on its own. Sorry for the trouble!\n\nEmily Carter",
+      "expect": { "category": "order", "name": "Emily Carter", "order": "", "product": "fridge", "dates": ["Dec 16"] }
+    },
+    {
+      "id": "m26",
+      "from": "Hassan Ali <hassan.ali@example.com>",
+      "subject": "Still waiting for refund",
+      "received": "2026-12-15T12:00",
+      "body": "I cancelled my visit more than 24 hours ahead on December 1 and was told the deposit would be refunded. Two weeks later, nothing. Invoice HL-20498. This is frustrating, please sort it out.\n\nHassan Ali",
+      "expect": { "category": "complaint", "name": "Hassan Ali", "order": "HL-20498", "product": "", "dates": ["December 1"] }
+    },
+    {
+      "id": "m27",
+      "from": "Rachel Kim <rachel.kim@example.net>",
+      "subject": "New dishwasher install",
+      "received": "2026-12-15T16:45",
+      "body": "We bought a new Bosch dishwasher and need it installed, the old one removed. How much would that be? We're in Port Credit.\n\nRachel Kim",
+      "expect": { "category": "quote", "name": "Rachel Kim", "order": "", "product": "Bosch dishwasher", "dates": [] }
+    },
+    {
+      "id": "m28",
+      "from": "Greg Thompson <greg.t@example.com>",
+      "subject": "Newsletter",
+      "received": "2026-12-16T08:30",
+      "body": "Please remove me from your mailing list. Thanks.\n\nGreg Thompson",
+      "expect": { "category": "other", "name": "Greg Thompson", "order": "", "product": "", "dates": [] }
+    },
+    {
+      "id": "m29",
+      "from": "Sofia Alvarez <sofia.alvarez@example.org>",
+      "subject": "Dryer making noise",
+      "received": "2026-12-16T21:02",
+      "body": "Hi, our Electrolux dryer is making a loud thumping noise. Can I get an appointment Friday December 18? I work from home so any time.\n\nSofia Alvarez",
+      "expect": { "category": "order", "name": "Sofia Alvarez", "order": "", "product": "Electrolux dryer", "dates": ["December 18"] }
+    },
+    {
+      "id": "m30",
+      "from": "Ian MacLeod <ian.macleod@example.com>",
+      "subject": "Repair didn't last - want my money back",
+      "received": "2026-12-17T10:12",
+      "body": "You fixed the drain pump on my LG dishwasher on Dec 10 (HL-20655) and it failed again on Dec 16. I don't want another visit, I want a refund. Not impressed.\n\nIan MacLeod",
+      "expect": { "category": "complaint", "name": "Ian MacLeod", "order": "HL-20655", "product": "LG dishwasher", "dates": ["Dec 10", "Dec 16"] }
+    },
+    {
+      "id": "m31",
+      "from": "Anna Novak <anna.novak@example.net>",
+      "subject": "Holiday hours?",
+      "received": "2026-12-18T09:48",
+      "body": "Are you open between Christmas and New Year? Just want to know in case something breaks while we have family over.\n\nAnna Novak",
+      "expect": { "category": "other", "name": "Anna Novak", "order": "", "product": "", "dates": [] }
+    },
+    {
+      "id": "m32",
+      "from": "David Wright <david.wright@example.com>",
+      "subject": "Quote for freezer",
+      "received": "2026-12-18T14:27",
+      "body": "Can you quote me for a Frigidaire chest freezer that stopped freezing? I'd want to know the likely cost before booking.\n\nDavid Wright",
+      "expect": { "category": "quote", "name": "David Wright", "order": "", "product": "Frigidaire freezer", "dates": [] }
+    }
+  ]
+}
