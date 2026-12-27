@@ -13,18 +13,24 @@ export const CATEGORIES = {
 // [pattern, weight]. Weights: 3 = says it outright, 2 = strong hint, 1 = leans that way.
 const RULES = {
   complaint: [
-    [/\bcomplain\w*/, 3], [/\b(not|un)acceptable\b/, 3], [/\bdisappoint\w*/, 3], [/\bupset\b/, 3],
+    [/\bcomplain\w*/, 3], [/\b(not |un)acceptable\b/, 3], [/\bdisappoint\w*/, 3], [/\bupset\b/, 3],
     [/\bfrustrat\w*/, 3], [/\bterrible\b|\bawful\b|\bhorrible\b/, 3], [/\brude\b/, 3], [/\bnot impressed\b/, 3],
     [/\bunhappy\b/, 3], [/\bcharged twice\b|\bdouble charged\b/, 3], [/\bmoney back\b/, 3],
     [/\bapolog(y|ise|ize)\b/, 2], [/\brefund\w*\b/, 2], [/\bstill waiting\b/, 2], [/\bsecond time i\b/, 2],
     [/\bnobody (has )?(called|replied|got back)\b/, 2], [/\bscratched|damaged|broke our\b/, 2],
     [/\b(failed|broke|stopped working) again\b|\bdidn'?t last\b/, 2], [/\bno call\b|\bwithout (calling|cleaning)\b/, 2],
     [/\bat no charge\b|\bfree of charge\b/, 2], [/\bhours? late\b/, 2], [/\bnot cold\b.*\bafter\b|\bafter your visit\b/, 1],
+    [/\bnot (happy|pleased|satisfied)\b/, 3], [/\bno[- ]show\b|\b(nobody|no one) (showed|came|turned) up\b/, 3],
+    [/\b(no one|nobody) (called|phoned|answered)\b|\bisn'?t answering\b/, 2], [/\bpoor\b/, 2],
+    [/\bsame (\w+ )?(noise|problem|issue|fault) as before\b|\bdidn'?t fix\b|\bstill (broken|not working|leaking)\b/, 3],
+    [/\bwrong amount\b|\bovercharged\b|\bwas quoted\b[^.]*\bbut\b/, 3],
   ],
   quote: [
     [/\bquote\b/, 3], [/\bestimate\b/, 3], [/\bhow much\b/, 3], [/\bwhat (would|does|will) (it|that|this) cost\b/, 3],
     [/\bballpark\b/, 3], [/\bprice\b|\bpricing\b/, 2], [/\bcost\b/, 2], [/\bcharge to\b|\bdo you charge\b/, 2],
     [/\bbefore (i|we) (book|pay)\b/, 1], [/\bworth (fixing|repairing)\b/, 1],
+    [/\brates?\b(?! (of|at)\b)/, 3], [/\b(roughly|about) what\b|\bwhat would (a|the|it|that)\b[^.?]*\brun\b/, 3],
+    [/\bcharge (just )?for (coming|the visit|a visit)\b|\bservice call fee\b|\btrip (fee|charge)\b/, 2],
   ],
   order: [
     [/\bbook\b|\bbooking\b/, 3], [/\bschedule\b/, 3], [/\breschedule\b/, 3], [/\bappointment\b/, 2],
@@ -32,12 +38,19 @@ const RULES = {
     [/\bsend (someone|a tech\w*)\b/, 3], [/\bcome (out|by|over)\b/, 2], [/\bwarranty (visit|claim)\b/, 3],
     [/\bsecond visit\b/, 2], [/\bwhen is\b/, 1], [/\bvisit\b/, 1], [/\bany (day|time)\b|\bi'?m free\b|\bhome all day\b/, 1],
     [/\bas soon as you can\b/, 1], [/\bpart (had to be |was )?ordered\b/, 2],
+    [/\bopenings?\b|\bavailabilit\w*\b|\bany (spots?|slots?|room)\b/, 3],
+    [/\b(a tech\w*|someone|somebody|a person) (to )?(come|here|out)\b|\bget (someone|a tech\w*) (here|out|over)\b/, 3],
+    [/\bchange (my|the|our) [^.?]*\b(visit|appointment|booking|time)\b/, 3], [/\breturn visit\b|\bcome back\b/, 2],
+    [/\b(has|did) the [^.?]*\bpart\b[^.?]*\bcome in\b/, 2], [/\burgent\b|\btoday if\b/, 1],
   ],
   other: [
     [/\bhiring\b|\bresume\b|\bjob opening\b/, 4], [/\bcopy of (the |my )?invoice\b|\binvoice copy\b/, 4],
     [/\bmailing list\b|\bunsubscribe\b/, 4], [/\bservice agreement\b|\bpartnership\b|\bmeeting\b/, 3],
     [/\bthanks to\b|\bgreat service\b|\bwanted to say thanks\b/, 4], [/\bare you open\b|\bhours\?/, 3],
     [/\bcare plan\b|\bmembership\b/, 3], [/\binsurance\b/, 1],
+    [/\bgift (card|certificate)s?\b/, 4], [/\bprivacy\b|\b(photos|my information|my data)\b[^.?]*\bdelet\w*/, 4],
+    [/\bthank(s| you) so much\b|\bworks (perfectly|great) now\b/, 3],
+    [/\bdo you (service|cover|come out to)\b|\bthis far\b|\bservice area\b/, 4],
   ],
 };
 const MIN_SCORE = 2;  // below this nothing is clear enough, so it goes to Other for a person to read
@@ -75,6 +88,10 @@ const APPLIANCES = [
   ["range", /\b(gas |electric )?(range|stove|cooktop)s?\b/],
 ];
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+// "December 22 or 23": the second day keeps the month of the first
+const SECOND_DAY_RE = /^(?:st|nd|rd|th)?,? (?:or|and|to|-|through) (\d{1,2})(?:st|nd|rd|th)?\b/i;
+// "Tuesday the 22nd": no month, so it is the month the email came in (or the next one if that day has passed)
+const BARE_DAY_RE = /\b(?:mon|tues|wednes|thurs|fri|satur|sun)day,? the (\d{1,2})(?:st|nd|rd|th)\b/gi;
 const DATE_RE = /\b(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,? )?((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?) (\d{1,2})(?:st|nd|rd|th)?\b/gi;
 
 function firstAt(text, re) {
@@ -115,17 +132,32 @@ export function extract(email) {
   const year = Number(received.slice(0, 4)) || new Date().getFullYear();
   const recvMonth = Number(received.slice(5, 7)) || 1;
   const seen = new Set();
-  for (const m of body.matchAll(DATE_RE)) {
-    const mon = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase());
-    const day = Number(m[2]);
-    if (mon < 0 || day < 1 || day > 31) continue;
-    const label = `${m[1].replace(/\.$/, "")} ${day}`;
-    if (seen.has(label)) continue;
+  const found = [];
+  const add = (at, monName, mon, day) => {
+    if (mon < 0 || day < 1 || day > 31) return;
+    const label = `${monName.replace(/\.$/, "")} ${day}`;
+    if (seen.has(label)) return;
     seen.add(label);
     // a December email that says "Jan 4" means next year
     const y = mon + 1 < recvMonth - 6 ? year + 1 : year;
-    out.dates.push({ text: label, iso: `${y}-${String(mon + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}` });
+    found.push({ at, text: label, iso: `${y}-${String(mon + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}` });
+  };
+  for (const m of body.matchAll(DATE_RE)) {
+    const mon = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase());
+    add(m.index, m[1], mon, Number(m[2]));
+    const next = body.slice(m.index + m[0].length).match(SECOND_DAY_RE);
+    if (next) add(m.index + 1, m[1], mon, Number(next[1]));
   }
+  if (received) {
+    const recvDay = Number(received.slice(8, 10)) || 1;
+    for (const m of body.matchAll(BARE_DAY_RE)) {
+      const day = Number(m[1]);
+      const mon = (day >= recvDay ? recvMonth - 1 : recvMonth) % 12;
+      const name = MONTHS[mon][0].toUpperCase() + MONTHS[mon].slice(1);
+      add(m.index, name, mon, day);
+    }
+  }
+  out.dates = found.sort((a, b) => a.at - b.at).map(({ text, iso }) => ({ text, iso }));
 
   const phone = body.match(/\(?\b(\d{3})\)?[-. ]?(\d{3})[-. ](\d{4})\b/);
   if (phone) out.phone = `${phone[1]}-${phone[2]}-${phone[3]}`;

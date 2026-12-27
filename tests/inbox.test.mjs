@@ -25,6 +25,19 @@ test("invoice numbers are tidied, and January in a December email is next year",
   assert.deepEqual(d.dates, [{ text: "Jan 5", iso: "2027-01-05" }]);
 });
 
+test("dates: a second day after 'or', and a weekday with no month", () => {
+  const two = extract({ received: "2026-12-19T10:00", body: "Prefer December 22 or 23, or else Jan 4th - 5th." });
+  assert.deepEqual(two.dates.map((d) => d.iso), ["2026-12-22", "2026-12-23", "2027-01-04", "2027-01-05"]);
+  const bare = extract({ received: "2026-12-19T10:00", body: "could someone come Tuesday the 22nd?" });
+  assert.deepEqual(bare.dates, [{ text: "Dec 22", iso: "2026-12-22" }]);
+  const past = extract({ received: "2026-12-28T10:00", body: "Monday the 4th works" });
+  assert.deepEqual(past.dates, [{ text: "Jan 4", iso: "2027-01-04" }], "a day already past is next month");
+});
+
+test("'not acceptable' with a space counts as a complaint", () => {
+  assert.ok(classify("", "This is not acceptable.").scores.complaint >= 3);
+});
+
 test("a dishwasher is not a washer, an over-the-range microwave is not a range", () => {
   assert.equal(extract({ body: "the Bosch dishwasher leaks" }).product, "Bosch dishwasher");
   assert.equal(extract({ body: "my over-the-range microwave (Whirlpool)" }).product, "Whirlpool microwave");
