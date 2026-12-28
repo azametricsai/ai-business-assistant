@@ -1,5 +1,6 @@
 import { buildIndex, answer } from "./src/search.js";
 import { terms } from "./src/text.js";
+import { initInbox } from "./inbox-page.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -212,6 +213,33 @@ $("#suggest").addEventListener("click", (e) => {
 });
 
 $("#open-docs").addEventListener("click", () => openDoc(DOC_ORDER[0]));
+
+
+/* ---------- tabs ---------- */
+const TABS = { ask: [$("#tab-ask"), $("#view-ask")], inbox: [$("#tab-inbox"), $("#view-inbox")] };
+let inboxReady = null;
+function showTab(name, focus = false) {
+  for (const [k, [tab, view]] of Object.entries(TABS)) {
+    const on = k === name;
+    tab.setAttribute("aria-selected", on);
+    tab.tabIndex = on ? 0 : -1;
+    view.hidden = !on;
+  }
+  if (focus) TABS[name][0].focus();
+  if (name === "inbox" && !inboxReady) {
+    inboxReady = initInbox().catch(() => {
+      $("#reader").innerHTML = `<div class="empty"><p>The sample emails could not be loaded. Refresh the page to try again.</p></div>`;
+    });
+  }
+  if (name === "inbox") history.replaceState(null, "", "#inbox");
+  else if (location.hash === "#inbox") history.replaceState(null, "", location.pathname + location.search);
+}
+for (const [k, [tab]] of Object.entries(TABS)) tab.addEventListener("click", () => showTab(k));
+$(".tabs").addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  showTab(TABS.ask[0].getAttribute("aria-selected") === "true" ? "inbox" : "ask", true);
+});
+if (location.hash === "#inbox") showTab("inbox");
 
 /* ---------- load ---------- */
 async function load() {

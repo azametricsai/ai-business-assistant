@@ -70,3 +70,16 @@ test("inbox scores at least what the README says", () => {
   assert.ok(hold.category_right >= 17, `held-out ${hold.category_right}/${hold.total}`);
   assert.ok(hold.fields.order === hold.total);
 });
+
+test("site ships the sample emails without the expected answers", async () => {
+  const { buildSite } = await import("../scripts/build-site.mjs");
+  const { mkdtempSync, readFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const out = mkdtempSync(join(tmpdir(), "aba-site-"));
+  buildSite(out);
+  const { emails } = JSON.parse(readFileSync(join(out, "inbox.json"), "utf8"));
+  const src = JSON.parse(readFileSync("content/inbox/emails.json", "utf8")).emails;
+  assert.equal(emails.length, src.length);
+  assert.ok(emails.every((e) => !("expect" in e) && e.body && e.subject && e.received));
+});

@@ -26,6 +26,11 @@ export function buildSite(out = "_site") {
     section_right: s.section_right,
   };
   writeFileSync(join(out, "eval.json"), JSON.stringify(score) + "\n");
+
+  // the inbox tab gets the sample emails without the answers a person wrote down
+  const inbox = JSON.parse(readFileSync("content/inbox/emails.json", "utf8"));
+  const emails = inbox.emails.map(({ id, from, subject, received, body }) => ({ id, from, subject, received, body }));
+  writeFileSync(join(out, "inbox.json"), JSON.stringify({ note: "Sample emails for a made-up company.", emails }) + "\n");
   return { sections: sections.length, score };
 }
 
