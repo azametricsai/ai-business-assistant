@@ -1,5 +1,5 @@
 // Inbox tab: sorts the sample emails with src/inbox.js and shows trays, the list and one email at a time.
-import { CATEGORIES, sortEmail } from "./src/inbox.js";
+import { CATEGORIES, sortEmail, toCSV } from "./src/inbox.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -11,7 +11,7 @@ const TRAY_NOTE = {
   other: "Everything else, read by hand",
 };
 const SURE = {
-  clear: ["Clear", "Strong phrases for this tray and little for any other."],
+  clear: ["Sure", "Strong phrases for this tray and little for any other."],
   likely: ["Likely", "This tray scored highest, but not by much."],
   check: ["Check by hand", "Two trays scored about the same, or nothing scored at all."],
 };
@@ -19,6 +19,7 @@ const SURE = {
 let rows = [];          // { email, sorted }
 let tray = "all";
 let openId = null;
+let view = "list";
 
 // Mark every phrase that decided the tray. The rules match on lower case with curly quotes made straight,
 // which keeps every index the same as in the original text.
@@ -31,9 +32,13 @@ function markPhrases(text, phrases) {
     while (i >= 0) { spans.push([i, i + p.length]); i = low.indexOf(p, i + p.length); }
   }
   spans.sort((a, b) => a[0] - b[0]);
+  const merged = [];   // "someone come" + "come out" overlap: one mark over both
+  for (const sp of spans) {
+    const last = merged[merged.length - 1];
+    if (last && sp[0] <= last[1]) last[1] = Math.max(last[1], sp[1]); else merged.push(sp.slice());
+  }
   let out = "", at = 0;
-  for (const [a, b] of spans) {
-    if (a < at) continue;
+  for (const [a, b] of merged) {
     out += esc(text.slice(at, a)) + `<mark>${esc(text.slice(a, b))}</mark>`;
     at = b;
   }
@@ -64,6 +69,7 @@ function renderTrays() {
 function renderList() {
   const list = shown();
   $("#list-count").textContent = `${list.length} email${list.length === 1 ? "" : "s"}${tray === "all" ? ", newest first" : ` in ${CATEGORIES[tray]}`}`;
+  if (view === "table") renderTable();
   $("#mails").innerHTML = list.map(({ email, sorted }) =>
     `<li><button type="button" class="mail-row${email.id === openId ? " on" : ""}" data-id="${esc(email.id)}" aria-current="${email.id === openId}">
        <span class="mr-top"><b>${esc(sender(email.from))}</b><time class="muted small">${esc(when(email.received))}</time></span>
@@ -76,19 +82,16 @@ function detail(label, value, hint = "") {
   return `<div><dt>${esc(label)}</dt><dd>${value ? value : '<span class="muted">not in the email</span>'}${hint ? ` <span class="muted small">${esc(hint)}</span>` : ""}</dd></div>`;
 }
 
-function renderReader() {
-  const r = rows.find((x) => x.email.id === openId);
-  const host = $("#reader");
-  if (!r) { host.innerHTML = `<div class="empty"><p>Pick an email to see where it went and why.</p></div>`; return; }
-  const { email, sorted } = r, d = sorted.details;
+function emailHTML({ email, sorted }, back = true) {
+  const d = sorted.details;
   const [sureLabel, sureHint] = SURE[sorted.sure];
   const others = Object.entries(sorted.scores).filter(([c, v]) => c !== sorted.category && v > 0)
     .sort((a, b) => b[1] - a[1]).map(([c, v]) => `${CATEGORIES[c]} ${v}`).join(", ");
-  host.innerHTML = `
-    <button type="button" class="ghost back" data-back>← All emails</button>
+  return `
+    ${back ? '<button type="button" class="ghost back" data-back>← All emails</button>' : ""}
     <header class="rd-head">
-      <h3>${markPhrases(email.subject, sorted.why)}</h3>
-      <p class="muted small">${esc(email.from)} · ${esc(when(email.received))}</p>
+      <h3>${email.subject ? markPhrases(email.subject, sorted.why) : '<span class="muted">(no subject)</span>'}</h3>
+      ${email.from ? `<p class="muted small">${esc(email.from)} · ${esc(when(email.received))}</p>` : ""}
     </header>
     <div class="verdict">
       <div class="v-main">${pill(sorted.category)}<span class="sure ${sorted.sure}" title="${esc(sureHint)}">${sureLabel}</span></div>
@@ -107,6 +110,40 @@ function renderReader() {
       ${detail("Appliance", esc(d.product))}
       ${detail("Dates", d.dates.map((x) => `${esc(x.text)} <span class="muted small">(${esc(day(x.iso))})</span>`).join("<br>"))}
     </dl>`;
+}
+
+function renderReader() {
+  const r = rows.find((x) => x.email.id === openId);
+  $("#reader").innerHTML = r ? emailHTML(r) : `<div class="empty"><p>No emails in this tray.</p></div>`;
+}
+
+function renderTable() {
+  const list = shown();
+  const dash = '<span class="muted">–</span>';
+  $("#inbox-table").innerHTML = `<thead><tr><th>Received</th><th>Tray</th><th>Name</th><th>Phone</th><th>Invoice</th><th>Appliance</th><th>Dates</th><th>Decided by</th></tr></thead><tbody>${
+    list.map(({ email, sorted }) => { const d = sorted.details; return `<tr data-id="${esc(email.id)}" tabindex="0" title="${esc(email.subject)}">
+      <td class="nowrap" data-label="Received">${esc(when(email.received))}</td><td class="tray-cell">${pill(sorted.category)}</td>
+      <td class="name" data-label="Name">${esc(d.name) || dash}</td>
+      <td class="nowrap" data-label="Phone">${esc(d.phone) || dash}</td><td class="nowrap" data-label="Invoice">${esc(d.order) || dash}</td>
+      <td data-label="Appliance">${esc(d.product) || dash}</td>
+      <td class="nowrap" data-label="Dates">${d.dates.map((x) => esc(x.iso)).join("<br>") || dash}</td>
+      <td class="why" data-label="Decided by">${sorted.why.map((w) => `<code>${esc(w)}</code>`).join(" ") || dash}</td></tr>`; }).join("")}</tbody>`;
+}
+
+function setView(v) {
+  view = v;
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
+  $("#mail-view").hidden = v !== "list";
+  $("#table-view").hidden = v !== "table";
+  if (v === "table") renderTable();
+}
+
+function download() {
+  const csv = toCSV(shown());
+  const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `inbox-${tray}.csv` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function open(id, focus) {
@@ -150,6 +187,25 @@ export async function initInbox() {
     open(next.dataset.id, false);
     $(`#mails [data-id="${CSS.escape(next.dataset.id)}"]`).focus();
   });
+  for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(b.dataset.view));
+  $("#inbox-csv").addEventListener("click", download);
+  const fromTable = (tr) => { setView("list"); open(tr.dataset.id, true); };
+  $("#inbox-table").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) fromTable(tr); });
+  $("#inbox-table").addEventListener("keydown", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") fromTable(tr); });
+
+  $("#own-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = { id: "own", from: "", subject: $("#own-subject").value.trim(), body: $("#own-body").value.trim(),
+      received: new Date().toISOString().slice(0, 16) };
+    if (!email.body) return;
+    const out = $("#own-result");
+    out.innerHTML = emailHTML({ email, sorted: sortEmail(email) }, false);
+    out.hidden = false;
+  });
+  $("#own-clear").addEventListener("click", () => {
+    $("#own-form").reset(); $("#own-result").hidden = true; $("#own-body").focus();
+  });
+
   $("#reader").addEventListener("click", (e) => {
     if (!e.target.closest("[data-back]")) return;
     const b = $(`#mails [data-id="${CSS.escape(openId)}"]`);

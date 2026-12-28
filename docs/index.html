@@ -104,15 +104,38 @@
 
   <div class="trays" id="trays" role="group" aria-label="Filter by tray"></div>
 
-  <div class="mail">
+  <div class="inbox-bar">
+    <div class="seg" role="group" aria-label="Show as">
+      <button type="button" data-view="list" aria-pressed="true">Emails</button>
+      <button type="button" data-view="table" aria-pressed="false">Table</button>
+    </div>
+    <p class="muted small" id="list-count"></p>
+    <button type="button" class="ghost" id="inbox-csv">Download CSV</button>
+  </div>
+
+  <div class="mail" id="mail-view">
     <section class="list-pane" aria-label="Emails">
-      <div class="list-head">
-        <p class="muted small" id="list-count"></p>
-      </div>
       <ul class="mails" id="mails"></ul>
     </section>
     <section class="read-pane" id="reader" aria-live="polite" tabindex="-1"></section>
   </div>
+
+  <div class="tbl-view" id="table-view" hidden>
+    <div class="tbl"><table id="inbox-table"></table></div>
+  </div>
+
+  <section class="card try-own" aria-labelledby="own-h">
+    <h3 id="own-h">Try an email of your own</h3>
+    <p class="muted small">Paste or type one. It is sorted here in the page and not sent or kept anywhere.</p>
+    <form id="own-form" class="own-form">
+      <label for="own-subject">Subject</label>
+      <input id="own-subject" type="text" maxlength="200" placeholder="e.g. Dryer not heating">
+      <label for="own-body">Email</label>
+      <textarea id="own-body" rows="5" maxlength="4000" required placeholder="Hi, our Samsung dryer stopped heating on Sunday. Could someone come out Jan 6 or 7? Invoice HL-20512 from last time. Thanks, Dana Wu 905-555-0199"></textarea>
+      <div class="own-actions"><button type="submit" class="ghost solid">Sort it</button><button type="button" class="ghost" id="own-clear">Clear</button></div>
+    </form>
+    <div class="own-result read-pane" id="own-result" aria-live="polite" hidden></div>
+  </section>
   <p class="fine">Sample emails for a made-up company; every name, number and address is invented. Sorting runs in your browser.</p>
 </main>
 
