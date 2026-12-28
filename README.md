@@ -10,6 +10,8 @@ Work in progress. The sample documents are in [`content/`](content/): a made-up 
 
 ![The question page: a quoted answer with its source, and a question the documents don't cover](docs/screenshot.png)
 
+![The inbox tab: trays with counts, the email list, and one email with the phrases that sorted it and the details pulled out](docs/screenshot-inbox.png)
+
 ## The page
 
 - Type a question or pick one of the suggestions. The answer is the passage itself, with the question's words
@@ -68,7 +70,7 @@ The misses, kept in the set on purpose (`npm run eval` lists them):
 A test fails if a change makes these
 scores worse.
 
-## Inbox sorter (in progress)
+## Inbox sorter
 
 [`src/inbox.js`](src/inbox.js) puts a customer email into one of four trays (**booking or job**, **complaint**,
 **quote request**, **other**) and pulls out what a person would copy into the job system: name and email, phone,
@@ -97,6 +99,19 @@ was written. Its three misses go to Other, which is the safe side (a person read
 "could someone look at it Wednesday the 30th" (no booking word), a complaint about a mess left behind (no
 complaint word) and "is the technician still coming". The same person wrote the rules and the emails, so a real
 inbox would score lower; Other is there for that.
+
+### On the page
+
+The **Inbox sorter** tab (`#inbox` opens it directly) sorts the 48 sample emails as the page loads:
+
+- A tile per tray with its count; click one to show only that tray.
+- The email list, newest first, and the open email with the phrases that decided its tray marked in the text, how
+  sure the sort is (sure / likely / check by hand) and the scores of the other trays.
+- The details pulled out for the job system: name, email, phone, invoice number, appliance and dates (as written,
+  with the full date).
+- **Table** shows the same emails as one row each; **Download CSV** saves the tray shown, same columns as `toCSV`.
+- **Try an email of your own**: paste one and it is sorted the same way, in the page. Nothing is sent or kept.
+- The held-out score (right tray, and details) is read from the build, so it always matches the code deployed.
 
 ## License
 

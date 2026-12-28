@@ -161,6 +161,14 @@ export async function initInbox() {
   const data = await fetch("inbox.json").then((r) => r.json());
   rows = data.emails.slice().sort((a, b) => b.received.localeCompare(a.received)).map((email) => ({ email, sorted: sortEmail(email) }));
   openId = rows[0]?.email.id ?? null;
+  fetch("eval.json").then((r) => (r.ok ? r.json() : null)).then((s) => {
+    const h = s && s.inbox_holdout;
+    if (!h) return;
+    const el = $("#inbox-score");
+    el.innerHTML = `<b>${h.tray_right} of ${h.emails}</b> right tray on emails written after the rules and never used to tune them
+      <span class="muted">Details right: name ${h.fields.name}/${h.emails}, invoice ${h.fields.order}/${h.emails}, dates ${h.fields.dates}/${h.emails}</span>`;
+    el.hidden = false;
+  }).catch(() => {});
   renderTrays();
   renderList();
   renderReader();

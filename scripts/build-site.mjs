@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { loadSections } from "./build-corpus.mjs";
 import { evaluate } from "./evaluate.mjs";
 import { buildIndex } from "../src/search.js";
+import { evaluateInbox } from "./evaluate-inbox.mjs";
 
 export function buildSite(out = "_site") {
   rmSync(out, { recursive: true, force: true });
@@ -25,6 +26,9 @@ export function buildSite(out = "_site") {
     declined_right: s.declined_right,
     section_right: s.section_right,
   };
+  // inbox score on the held-out emails only (the ones the rules were not tuned on)
+  const held = evaluateInbox(JSON.parse(readFileSync("eval/inbox-holdout.json", "utf8")).emails);
+  score.inbox_holdout = { emails: held.total, tray_right: held.category_right, fields: held.fields };
   writeFileSync(join(out, "eval.json"), JSON.stringify(score) + "\n");
 
   // the inbox tab gets the sample emails without the answers a person wrote down

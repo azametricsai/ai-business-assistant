@@ -389,3 +389,9 @@ th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color:
   #inbox-table td.why { grid-column: 1 / -1; min-width: 0; }
   #inbox-table tbody tr:hover td { background: transparent; }
 }
+.score-line {
+  display: inline-block; margin: 14px 0 0 !important; padding: 7px 12px; border-radius: 10px; font-size: .88rem;
+  background: var(--accent-soft); color: var(--text) !important; max-width: 70ch;
+}
+.score-line b { color: var(--accent); }
+.score-line .muted { display: block; }
