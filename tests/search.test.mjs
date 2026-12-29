@@ -48,6 +48,7 @@ test("answers quote the right section", () => {
     "How much is the care plan for a year?": ["price-list#care-plan-membership", /\$149 per year/],
     "do you fix countertop microwaves": ["faq#do-you-fix-microwaves", /Countertop/],
     "I smell gas, what should I do?": ["policies#safety", /leave the home/],
+    "How much is the diagnostic fee?": ["price-list#service-call-fee", /diagnosis/],
   };
   for (const [q, [id, re]] of Object.entries(cases)) {
     const a = answer(index, q);

@@ -31,6 +31,7 @@ const SAME = [
   ["info", "information", "detail", "details"],
   ["own", "myself", "yourself"],
   ["supply", "buy", "provide", "bring"],
+  ["diagnosis", "diagnostic", "diagnose", "inspection", "assessment"],
 ];
 
 export function stem(w) {
