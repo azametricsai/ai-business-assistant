@@ -49,6 +49,7 @@ export function stem(w) {
 
 export function terms(text) {
   const words = text.toLowerCase().replace(/[’']/g, "").replace(/e-transfer/g, "etransfer")
+    .replace(/\blast[\s-]+minute\b/g, "short notice")
     .match(/\$?\d+(?:[.,]\d+)?|[a-z]+/g) || [];
   return words.filter((w) => !STOP.has(w)).map(stem);
 }

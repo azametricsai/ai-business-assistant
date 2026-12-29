@@ -88,3 +88,10 @@ test("match label follows how much of the question the passage holds", () => {
   const call = answer(ix, "How much is a service call?");
   assert.equal(call.strength, "strong");
 });
+
+test("'last minute' reads as short notice, so the cancel question isn't a loose match", () => {
+  const a = answer(index, "Is there a fee if I cancel at the last minute?");
+  assert.equal(a.section.id, "policies#cancelling-or-moving-a-visit");
+  assert.notEqual(a.strength, "weak");
+  assert.match(a.quote.join(" "), /\$45/);
+});
