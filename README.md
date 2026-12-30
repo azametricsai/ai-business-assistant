@@ -27,7 +27,9 @@ Work in progress. The sample documents are in [`content/`](content/): a made-up 
 
 ## How answers are found
 
-No language model and no API key: the search runs on the reader's own device.
+No language model and no API key: the search runs on the reader's own device. (A model can be added by the
+reader for a written reply on top, see [Your own API key](#your-own-api-key-optional); the quoted answer never
+depends on it.)
 
 1. Each `##` section of each document is one searchable passage (`src/text.js`). Words are lower-cased, filler words
    (the, is, how...) dropped and plural endings trimmed. A short list of look-alike words (cost / price / fee,
@@ -69,6 +71,30 @@ The misses, kept in the set on purpose (`npm run eval` lists them):
 
 A test fails if a change makes these
 scores worse.
+
+## Your own API key (optional)
+
+The **Written reply** card lets a reader connect a chat model with their own key: OpenAI, or any service with an
+OpenAI-style `/chat/completions` address (for example a model running on their own computer at
+`http://localhost:…/v1`). With a key connected, each new question also gets a short reply in plain words under
+the quote, with numbered links back to the passages it used. The quote above it is unchanged and still comes
+from the search alone.
+
+- **What is sent:** the question and the top three passages from the search (at most about 1,800 characters
+  each), to the address the reader chose, and nothing else. The prompt says to use only those passages, to number
+  each fact, and to answer `NOT_COVERED` when they don't hold the answer, which the page shows as "found no answer".
+  Numbers that don't point at a passage are dropped.
+- **The key** is kept in a variable in that browser tab: not in local storage, not in a cookie, not in the
+  address bar. Reloading or closing the tab, or **Forget the key**, removes it. It goes only in the request's
+  `Authorization` header.
+- **No key, no request.** The demo works without one, and the page says "No language model" unless a key is
+  connected. Use is billed to the reader's own key. A service that doesn't allow requests from a web page will
+  show "Could not reach the service".
+- The reply is labelled with the model name the service sends back. There is no score for it in the evaluation
+  above: that set measures the quotes, which are the same with or without a model.
+
+Code: [`src/written.js`](src/written.js) (prompt, request, reply parsing), tests in
+[`tests/written.test.mjs`](tests/written.test.mjs) with a stand-in service, so the tests never call a real one.
 
 ## Inbox sorter
 
