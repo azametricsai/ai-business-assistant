@@ -209,7 +209,7 @@ async function fillReply(box, q) {
   }
   try {
     const r = await writeReply({ base: who.base, key: who.key, model: who.model, question: q, passages,
-      company: "Harbourline Appliance Service (a sample company)" });
+      company: "Harbourline Appliance Service (a sample company)", signal: who.stop.signal });
     const byN = new Map(passages.map((p) => [p.n, p]));
     if (!r.covered) {
       box.innerHTML = `<p class="w-head"><span class="pill model">Written reply</span>
@@ -225,8 +225,9 @@ async function fillReply(box, q) {
       <p class="w-text">${body}</p>
       <ol class="w-src">${passages.map((p) => `<li${r.cites.includes(p.n) ? "" : ' class="unused"'}>${sourceLink(p)}</li>`).join("")}</ol>`;
   } catch (e) {
-    box.innerHTML = `<p class="w-head"><span class="pill weak">No written reply</span>
-      <span class="muted small">${esc(e.message || "Something went wrong.")}</span></p>`;
+    const why = e && e.kind === "aborted" ? "Stopped: the key was forgotten before the reply came back." : (e.message || "Something went wrong.");
+    box.innerHTML = `<p class="w-head"><span class="pill ${e && e.kind === "aborted" ? "none" : "weak"}">No written reply</span>
+      <span class="muted small">${esc(why)}</span></p>`;
   }
 }
 
@@ -253,7 +254,7 @@ keyForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const provider = $("#k-provider").value;
   const base = provider === "custom" ? $("#k-base").value.trim() : PROVIDERS[provider].base;
-  conn = { provider, base, model: $("#k-model").value.trim(), key: $("#k-key").value.trim() };
+  conn = { provider, base, model: $("#k-model").value.trim(), key: $("#k-key").value.trim(), stop: new AbortController() };
   $("#k-key").value = "";
   let host = base;
   try { host = new URL(base).host; } catch { /* shown as typed */ }
@@ -264,6 +265,7 @@ keyForm.addEventListener("submit", (e) => {
   $("#key-forget").focus();
 });
 $("#key-forget").addEventListener("click", () => {
+  if (conn) conn.stop.abort();   // any reply still on its way is dropped, not shown later
   conn = null;
   $("#privacy").textContent = PRIVACY;
   showKeyForm(false);

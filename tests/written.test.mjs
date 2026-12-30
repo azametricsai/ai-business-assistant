@@ -64,3 +64,14 @@ test("errors come back as plain messages", async () => {
   await assert.rejects(writeReply({ ...base, fetchFn: async () => ({ ok: true, json: async () => ({}) }) }), /isn't a chat reply/);
   await assert.rejects(writeReply({ ...base, key: "" }), (e) => e.kind === "no-key");
 });
+
+test("a reply stopped half way says so instead of showing an error", async () => {
+  const stop = new AbortController();
+  const fetchFn = (url, init) => new Promise((_, reject) => {
+    init.signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
+  });
+  const p = writeReply({ fetchFn, base: "https://x.test/v1", key: "k", model: "m", question: "q",
+    passages: [{ n: 1, docTitle: "A", heading: "B", text: "C" }], signal: stop.signal });
+  stop.abort();
+  await assert.rejects(p, (e) => e.kind === "aborted");
+});
