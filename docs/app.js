@@ -1,6 +1,7 @@
 import { buildIndex, answer } from "./src/search.js";
 import { terms } from "./src/text.js";
 import { initInbox } from "./inbox-page.js";
+import { PROVIDERS, passagesFor, writeReply } from "./src/written.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -182,14 +183,93 @@ function renderAnswer(q, a) {
       ${a.related.length ? `<div class="rel">${a.related.map((s) => sourceLink(s)).join("")}</div>` : ""}
     </article>`;
   }
+  if (conn) html += `<div class="written" aria-live="polite"><p class="w-head"><span class="pill model">Written reply</span>
+    <span class="muted small">Writing with ${esc(conn.model)}…</span></p></div>`;
   li.innerHTML = html;
   thread.append(li);
+  if (conn) fillReply(li.querySelector(".written"), q);
   li.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
 thread.addEventListener("click", (e) => {
-  const b = e.target.closest(".src");
+  const b = e.target.closest(".src, .cite");
   if (b) openDoc(b.dataset.doc, b.dataset.id, JSON.parse(b.dataset.q || "[]"));
+});
+
+/* ---------- optional written reply (reader's own key, this tab only) ---------- */
+let conn = null;
+const PRIVACY = $("#privacy").textContent;   // { provider, base, model, key } — never written to storage
+
+async function fillReply(box, q) {
+  const passages = passagesFor(index, q);
+  const who = conn;
+  if (!passages.length) {
+    box.querySelector(".w-head .muted").textContent = "Nothing in the documents to write from, so nothing was sent.";
+    return;
+  }
+  try {
+    const r = await writeReply({ base: who.base, key: who.key, model: who.model, question: q, passages,
+      company: "Harbourline Appliance Service (a sample company)" });
+    const byN = new Map(passages.map((p) => [p.n, p]));
+    if (!r.covered) {
+      box.innerHTML = `<p class="w-head"><span class="pill model">Written reply</span>
+        <span class="muted small">${esc(r.model)} found no answer in the top passages.</span></p>`;
+      return;
+    }
+    const body = esc(r.text).replace(/\s?\[(\d+(?:, \d+)*)\]/g, (m, list) => list.split(", ").map((n) => {
+      const p = byN.get(Number(n));
+      return `<button type="button" class="cite" data-doc="${esc(p.doc)}" data-id="${esc(p.id)}" title="${esc(p.docTitle)}: ${esc(p.heading)}">${n}</button>`;
+    }).join(""));
+    box.innerHTML = `<p class="w-head"><span class="pill model">Written reply</span>
+        <span class="muted small">by ${esc(r.model)}, from the passages below. Check it against the quote.</span></p>
+      <p class="w-text">${body}</p>
+      <ol class="w-src">${passages.map((p) => `<li${r.cites.includes(p.n) ? "" : ' class="unused"'}>${sourceLink(p)}</li>`).join("")}</ol>`;
+  } catch (e) {
+    box.innerHTML = `<p class="w-head"><span class="pill weak">No written reply</span>
+      <span class="muted small">${esc(e.message || "Something went wrong.")}</span></p>`;
+  }
+}
+
+const keyForm = $("#key-form");
+$("#k-provider").innerHTML = Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("");
+function providerChanged() {
+  const p = PROVIDERS[$("#k-provider").value];
+  $("#k-base-row").hidden = $("#k-provider").value !== "custom";
+  $("#k-base").required = $("#k-provider").value === "custom";
+  $("#k-model").value = p.model;
+  $("#k-model").placeholder = p.model || "model name";
+}
+$("#k-provider").addEventListener("change", providerChanged);
+providerChanged();
+function showKeyForm(open) {
+  keyForm.hidden = !open;
+  $("#key-open").hidden = open;
+  $("#key-open").setAttribute("aria-expanded", open);
+  if (open) $("#k-key").focus();
+}
+$("#key-open").addEventListener("click", () => showKeyForm(true));
+$("#key-cancel").addEventListener("click", () => { $("#k-key").value = ""; showKeyForm(false); $("#key-open").focus(); });
+keyForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const provider = $("#k-provider").value;
+  const base = provider === "custom" ? $("#k-base").value.trim() : PROVIDERS[provider].base;
+  conn = { provider, base, model: $("#k-model").value.trim(), key: $("#k-key").value.trim() };
+  $("#k-key").value = "";
+  let host = base;
+  try { host = new URL(base).host; } catch { /* shown as typed */ }
+  $("#key-what").textContent = `${conn.model} at ${host}`;
+  $("#key-off").hidden = true;
+  $("#key-on").hidden = false;
+  $("#privacy").textContent = `Your key is connected: each new question and its top passages are also sent to ${host} for the written reply. Sample documents for a made-up company.`;
+  $("#key-forget").focus();
+});
+$("#key-forget").addEventListener("click", () => {
+  conn = null;
+  $("#privacy").textContent = PRIVACY;
+  showKeyForm(false);
+  $("#key-on").hidden = true;
+  $("#key-off").hidden = false;
+  $("#key-open").focus();
 });
 
 function ask(q) {

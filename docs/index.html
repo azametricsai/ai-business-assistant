@@ -68,7 +68,7 @@
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </form>
-    <p class="fine">Runs in your browser: questions are not sent or stored anywhere. Sample documents for a made-up company.</p>
+    <p class="fine" id="privacy">Runs in your browser: questions are not sent or stored anywhere. Sample documents for a made-up company.</p>
   </section>
 
   <aside class="side" aria-label="About this demo">
@@ -97,7 +97,35 @@
         <li>The best sentences of the top passage are quoted as written. Nothing is reworded.</li>
         <li>Too little in common: it answers "not in the documents" and points to the nearest sections.</li>
       </ol>
-      <p class="muted small">No language model and no API key.</p>
+      <p class="muted small">No language model and no API key, unless you connect one below.</p>
+    </div>
+    <div class="card key-card" id="key-card">
+      <h3>Written reply <span class="tag">Optional</span></h3>
+      <div id="key-off">
+        <p class="muted small">Connect a chat model with your own API key to get a short reply in plain words under
+          each quote, written only from the top passages and pointing back to them. The quote stays as it is.</p>
+        <button type="button" class="ghost" id="key-open" aria-expanded="false" aria-controls="key-form">Connect your own key</button>
+        <form id="key-form" class="key-form" autocomplete="off" hidden>
+          <label for="k-provider">Service</label>
+          <select id="k-provider"></select>
+          <div id="k-base-row" hidden>
+            <label for="k-base">Address</label>
+            <input id="k-base" type="url" inputmode="url" spellcheck="false" placeholder="https://…/v1">
+          </div>
+          <label for="k-model">Model</label>
+          <input id="k-model" type="text" spellcheck="false" required>
+          <label for="k-key">API key</label>
+          <input id="k-key" type="password" spellcheck="false" autocomplete="off" required>
+          <p class="muted small">Kept in this tab only: not saved, gone when you close or reload the page. Sent only to
+            the address above, with the question and the top passages. Its use is billed to your key.</p>
+          <div class="own-actions"><button type="submit" class="ghost solid">Use for this visit</button><button type="button" class="ghost" id="key-cancel">Cancel</button></div>
+        </form>
+      </div>
+      <div id="key-on" hidden>
+        <p class="key-status"><span class="dot" aria-hidden="true"></span><span id="key-what"></span></p>
+        <p class="muted small">Key kept in this tab only. New questions get a written reply under the quote.</p>
+        <button type="button" class="ghost" id="key-forget">Forget the key</button>
+      </div>
     </div>
   </aside>
 </main>

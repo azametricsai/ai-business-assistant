@@ -183,6 +183,36 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padd
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
 .how { margin: 0; padding-left: 20px; font-size: .9rem; display: flex; flex-direction: column; gap: 6px; }
 .how li::marker { color: var(--accent); font-weight: 700; }
+.key-card h3 { display: flex; align-items: center; gap: 8px; }
+.key-card > div > p { margin: 0 0 12px; }
+.key-form { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.key-form label { font-size: .84rem; font-weight: 600; margin-top: 6px; }
+.key-form input, .key-form select {
+  width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface-2); color: var(--text); font: inherit; font-size: .92rem;
+}
+.key-form input:focus, .key-form select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.key-form p { margin: 8px 0 4px; }
+.key-status { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
+.key-status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--strong); flex: none; box-shadow: 0 0 0 3px var(--strong-bg); }
+
+/* written reply under an answer */
+.written {
+  max-width: 720px; margin-top: 10px; padding: 14px 18px; border-radius: var(--radius);
+  border: 1px dashed color-mix(in srgb, var(--d-faq) 55%, var(--line)); background: var(--surface);
+}
+.w-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.pill.model { color: var(--d-faq); background: color-mix(in srgb, var(--d-faq) 14%, transparent); }
+.w-text { margin: 10px 0 0; }
+.cite {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin: 0 2px;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); font-size: .76rem; font-weight: 700;
+  vertical-align: 2px; line-height: 1;
+}
+.cite:hover { border-color: var(--accent); }
+.w-src { margin: 12px 0 0; padding: 10px 0 0 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.w-src li::marker { color: var(--muted); font-weight: 700; font-size: .82rem; }
+.w-src li.unused { opacity: .6; }
 
 /* ---------- document viewer ---------- */
 .viewer { position: fixed; inset: 0; z-index: 20; }
