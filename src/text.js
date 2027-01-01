@@ -50,6 +50,9 @@ export function stem(w) {
 export function terms(text) {
   const words = text.toLowerCase().replace(/[’']/g, "").replace(/e-transfer/g, "etransfer")
     .replace(/\blast[\s-]+minute\b/g, "short notice")
+    // "late-cancellation fee" is about the customer cancelling late, not about anyone arriving late
+    .replace(/\blate[\s-]+cancell?ation\b/g, "short notice cancellation")
+    .replace(/\blate\s+(fees?|charges?)\b/g, "short notice $1")
     .match(/\$?\d+(?:[.,]\d+)?|[a-z]+/g) || [];
   return words.filter((w) => !STOP.has(w)).map(stem);
 }

@@ -55,21 +55,23 @@ answer is to say so.
 
 | Check | Score |
 |---|---:|
-| Quote contains the key fact | **36 / 43 (84%)** |
+| Quote contains the key fact | **37 / 43 (86%)** |
 | Declined when the documents don't cover it | **3 / 4 (75%)** |
-| Right section overall | 41 / 47 (87%) |
+| Right section overall | 42 / 47 (89%) |
 
 The misses, kept in the set on purpose (`npm run eval` lists them):
 
-- **Wrong section (5):** "What is your hourly labour rate?" lands on the warranty, which says "parts and labour"
-  often; "What if the technician is late?" lands on the cancellation policy; "What info do you need to book a
-  repair?" lands on privacy; "What do you charge to come out to Milton?" lands on the service-area FAQ (which
+- **Wrong section (4):** "What is your hourly labour rate?" lands on the warranty, which says "parts and labour"
+  and "normal rates" (the labour section gives the price per 15 minutes, never per hour); "What info do you need
+  to book a repair?" lands on privacy; "What do you charge to come out to Milton?" lands on the service-area FAQ (which
   names Milton but not the price); "Do I have to pay a deposit for parts?" lands on refunds, which talks about
   the deposit but not when it is taken.
 - **Right section, wrong sentence quoted (2):** the complaints contact and same-day visits.
 - **Not declined (1):** "Do you sell new appliances?" is answered from the install FAQ.
 
-A test fails if a change makes these
+"What if the technician is late?" used to land on the cancellation policy because of its "late-cancellation
+fee"; that fee is about the customer cancelling late, so the search now reads it (and "late fee") as short notice,
+and the question finds the arrival windows and the $25 credit. A test fails if a change makes these
 scores worse.
 
 ## Your own API key (optional)

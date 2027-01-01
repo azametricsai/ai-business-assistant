@@ -95,3 +95,11 @@ test("'last minute' reads as short notice, so the cancel question isn't a loose 
   assert.notEqual(a.strength, "weak");
   assert.match(a.quote.join(" "), /\$45/);
 });
+
+test("a late technician is not the late-cancellation fee", () => {
+  const a = answer(index, "What if the technician is late?");
+  assert.equal(a.section.id, "service-terms#arrival-windows");
+  assert.match(a.quote.join(" "), /\$25 credit/);
+  const fee = answer(index, "Is there a late fee?");
+  assert.equal(fee.section.id, "policies#cancelling-or-moving-a-visit");
+});
