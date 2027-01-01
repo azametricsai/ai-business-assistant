@@ -103,3 +103,9 @@ test("a late technician is not the late-cancellation fee", () => {
   const fee = answer(index, "Is there a late fee?");
   assert.equal(fee.section.id, "policies#cancelling-or-moving-a-visit");
 });
+
+test("same-day is one word, so 'today' finds it", () => {
+  const a = answer(index, "Can you come today?");
+  assert.equal(a.section.id, "faq#how-soon-can-you-come");
+  assert.match(a.quote.join(" "), /same-day/);
+});

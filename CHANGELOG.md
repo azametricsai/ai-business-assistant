@@ -15,7 +15,8 @@
 - Document viewer beside the chat that opens at the quoted section with the sentence or table row marked;
   `#doc#section` links open it directly.
 - Wording fixes found while checking the page: "diagnostic fee" finds the service call fee, "last minute" reads
-  as short notice, and the late-cancellation fee no longer answers "What if the technician is late?".
+  as short notice, the late-cancellation fee no longer answers "What if the technician is late?", and "same-day" is
+  read as one word so "Can you come today?" quotes the same-day sentence.
 - Evaluation set of 47 questions (4 not covered) with the section and key fact expected; `npm run eval` lists the
   misses, the README shows the score, and a test fails if it drops.
 

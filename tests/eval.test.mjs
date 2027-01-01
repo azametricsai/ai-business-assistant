@@ -9,7 +9,7 @@ import { buildIndex } from "../src/search.js";
 test("evaluation set scores at least what the README says", () => {
   const { questions } = JSON.parse(readFileSync("eval/questions.json", "utf8"));
   const s = evaluate(questions, buildIndex(loadSections()));
-  assert.ok(s.answerable_right >= 37, `answered ${s.answerable_right}/${s.answerable}`);
+  assert.ok(s.answerable_right >= 38, `answered ${s.answerable_right}/${s.answerable}`);
   assert.ok(s.declined_right >= 3, `declined ${s.declined_right}/${s.unanswerable}`);
 });
 

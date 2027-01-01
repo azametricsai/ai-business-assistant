@@ -18,7 +18,7 @@ const SAME = [
   ["visit", "appointment", "booking", "book", "technician"],
   ["reschedule", "move", "change"],
   ["area", "serve", "travel", "city", "town"],
-  ["soon", "today", "quickly", "fast", "wait", "same-day"],
+  ["soon", "today", "quickly", "fast", "wait", "sameday"],
   ["late", "miss", "delay", "delayed"],
   ["labour", "labor", "hourly", "hour"],
   ["membership", "member", "plan", "subscription"],
@@ -49,6 +49,7 @@ export function stem(w) {
 
 export function terms(text) {
   const words = text.toLowerCase().replace(/[’']/g, "").replace(/e-transfer/g, "etransfer")
+    .replace(/\bsame[\s-]day\b/g, "sameday")
     .replace(/\blast[\s-]+minute\b/g, "short notice")
     // "late-cancellation fee" is about the customer cancelling late, not about anyone arriving late
     .replace(/\blate[\s-]+cancell?ation\b/g, "short notice cancellation")

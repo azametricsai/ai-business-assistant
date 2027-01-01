@@ -55,7 +55,7 @@ answer is to say so.
 
 | Check | Score |
 |---|---:|
-| Quote contains the key fact | **37 / 43 (86%)** |
+| Quote contains the key fact | **38 / 43 (88%)** |
 | Declined when the documents don't cover it | **3 / 4 (75%)** |
 | Right section overall | 42 / 47 (89%) |
 
@@ -66,12 +66,14 @@ The misses, kept in the set on purpose (`npm run eval` lists them):
   to book a repair?" lands on privacy; "What do you charge to come out to Milton?" lands on the service-area FAQ (which
   names Milton but not the price); "Do I have to pay a deposit for parts?" lands on refunds, which talks about
   the deposit but not when it is taken.
-- **Right section, wrong sentence quoted (2):** the complaints contact and same-day visits.
+- **Right section, wrong sentence quoted (1):** the complaints contact ("Who do I contact with a complaint?" quotes
+  the Consumer Protection line, not the service manager).
 - **Not declined (1):** "Do you sell new appliances?" is answered from the install FAQ.
 
 "What if the technician is late?" used to land on the cancellation policy because of its "late-cancellation
 fee"; that fee is about the customer cancelling late, so the search now reads it (and "late fee") as short notice,
-and the question finds the arrival windows and the $25 credit. A test fails if a change makes these
+and the question finds the arrival windows and the $25 credit. "Same-day" in the FAQ was split into two
+words, so "Can you come today?" never reached its sentence; it is now read as one word. A test fails if a change makes these
 scores worse.
 
 ## Your own API key (optional)
